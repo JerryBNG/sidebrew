@@ -12,16 +12,18 @@
 .back:hover{text-decoration:underline;text-underline-offset:.25em}
 #article .rule :focus-visible{outline-color:var(--sheet)}
 .sheet{display:grid;grid-template-columns:minmax(0,800px) minmax(270px,336px);justify-content:center;gap:clamp(20px,2.2cqw,32px);margin-top:36px;align-items:start}
-#article .byline{margin-bottom:14px}
-#article-title{font:900 clamp(29px,3.1cqw,42px)/1.28 var(--body);letter-spacing:-.055em;margin:0;outline:0;text-wrap:balance}
-.deck{font-weight:600;font-size:19px;line-height:1.55;margin-top:8px}
-.report figure{margin:26px 0 0}
+/* 제목부와 옆 단은 같은 머리 괘선(.slug)으로 시작해 첫 줄을 나란히 맞춘다. */
+.report .slug{display:flex;justify-content:space-between;gap:1em}
+.report .slug span+span{color:var(--key)}
+#article-title{font:900 clamp(31px,3.5cqw,48px)/1.22 var(--body);letter-spacing:-.065em;margin:14px 0 0;outline:0;text-wrap:balance}
+.deck{font-weight:500;font-size:19px;line-height:1.55;letter-spacing:-.035em;margin-top:6px}
+.report figure{margin:20px 0 0}
 .report img{position:relative;z-index:10;display:block;width:100%;height:auto;border:1px solid var(--key)}
 figcaption{font-size:14.5px;font-weight:600;line-height:1.55;padding-top:9px}
 .words{font-size:18px;line-height:1.9;margin-top:24px}
 .words p+p{margin-top:1em}
 .words .cta{margin-top:1.5em}
-.photo{position:relative;margin-top:26px;border-bottom:4px solid;padding:28px;display:grid;place-items:center}
+.photo{position:relative;margin-top:20px;border-bottom:4px solid;padding:28px;display:grid;place-items:center}
 .photo>.art{width:min(100%,360px)}
 .photo>.team{width:100%}
 .photo>:is(.team,.gossip){margin-bottom:-29px}

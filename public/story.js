@@ -62,7 +62,7 @@ function render(key,s){
  const rows=Object.entries(s.facts).filter(([k,v])=>v&&k!=='link')
  const [before,after]=neighbours(key)
  articleBox.innerHTML='<div class="rule"><b>'+s.page+'면</b><span class="section">'+sectionName(s.page)+'</span><a class="back" href="#top" data-back><i class="left"></i>지면으로 돌아가기</a></div>'
- +'<div class="sheet"><div class="report"><p class="byline">'+s.category+'　/　'+s.name+'</p>'
+ +'<div class="sheet"><div class="report"><p class="slug"><span>'+s.category+'</span><span>'+s.name+'</span></p>'
  +'<h2 id="article-title" tabindex="-1">'+plain(s.headline)+'</h2><p class="deck">'+s.deck+'</p>'
  +(s.shots?s.shots[0]:'<div class="photo tint of-'+key+'">'+s.photo+'</div>')
  +'<div class="words">'+s.text+button(s)+'</div>'+(s.more?'<section class="items" aria-labelledby="items-title"><h3 id="items-title">좌판에 놓인 놀이 열 가지</h3>'+s.more+'</section>':'')+'</div>'
