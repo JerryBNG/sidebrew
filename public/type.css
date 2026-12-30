@@ -2,6 +2,7 @@
    표제는 press.js가 줄을 나누고 단 폭에 꽉 채운다. --h는 표제 덩어리의 목표 높이(cqw)다. */
 @font-face{font-family:Gasoek;src:url(fonts/gasoekone.woff2);font-display:swap}
 @font-face{font-family:NotoSans;src:url(fonts/notosanskr.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:NotoSerif;src:url(fonts/notoserifkr.woff2);font-weight:200 900;font-display:swap}
 body{font-weight:450;font-size:16px;line-height:1.7;letter-spacing:-.025em}
 header{height:10.4cqw}
 h1{font-size:11.7cqw}

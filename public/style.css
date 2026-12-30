@@ -4,7 +4,7 @@
 :root{
  --key:#181512;--red:#c9170c;--sheet:#f3eddf;
  --grain:url(images/paper.webp) 0 0/600px;
- --bold:Gasoek,sans-serif;--body:NotoSans,sans-serif;
+ --bold:Gasoek,sans-serif;--body:NotoSans,sans-serif;--text:NotoSerif,serif;
  --specks:url(images/specks.webp) 0 0/420px;
  --hair:1px solid var(--key);
 }
