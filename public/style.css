@@ -169,15 +169,10 @@ mark{background:var(--red);color:var(--sheet);padding:.12em 0;box-decoration-bre
 
 footer{display:flex;align-items:center;gap:32px;margin-top:64px;border-top:6px solid;padding-top:18px;font-weight:900;line-height:1.4}
 footer .signature{font:italic 900 44px/1 Bodoni,serif;letter-spacing:-.06em}
+.copyright{font-size:14px;font-weight:600;letter-spacing:-.01em}
 footer button{margin-left:auto}
 footer a:last-child{display:inline-flex;align-items:center;gap:.3em}
 /* 겹쳐 찍은 잉크 견본 */
-.inks{list-style:none;padding:0;display:flex;font-size:13px;line-height:1}
-.inks li{padding-top:34px;width:44px;margin-right:-6px;position:relative;text-align:center;font-weight:700}
-.inks li:before{content:"";position:absolute;top:0;left:7px;width:30px;height:30px;border-radius:50%;background:var(--c);mix-blend-mode:multiply;scale:1.35}
-.inks li:nth-child(1){--c:var(--key)}.inks li:nth-child(2){--c:var(--red)}
-.inks li{padding-top:42px}
-.inks li+li{margin-left:6px}
 
 /* 목차와 소개 */
 body:has(dialog[open]){overflow:hidden}
@@ -259,8 +254,7 @@ dialog p{margin:1em 0}
  .pick{grid-template-columns:27cqw 1fr;gap:14px;min-height:46cqw}
  .lottery-foot{gap:14px}
  footer{flex-wrap:wrap;gap:20px;border-top-width:4px;margin-top:52px}
- footer .signature{width:100%}
- .inks{width:100%}
+ footer .signature,.copyright{width:100%}
  footer button{margin:0 auto 0 0}
  footer button,footer a:last-child{min-height:44px}
 }
