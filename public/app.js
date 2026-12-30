@@ -11,71 +11,79 @@ const stories=[
  ['slime','눈을 달기 전에<br><em>신경</em>부터 잇자','무슨 자극을 어디에 잇느냐에 따라 슬라임에게 날개가 돋기도 합니다.'],
  ['candy','별사탕으로<br>별을 깨는 <em>요령</em>','별사탕을 쭉 밀어 바람으로 숫자 별을 깨세요. 많이 남기면 금박 판박이가 나옵니다.']
 ]
-// 한 줄 소개와 games.webp에서의 열·행 (0부터 시작)
+// 게임별 한 줄 소개. 별색은 style.css의 같은 이름 클래스에서 정한다.
 const blurbs={
- pigeon:['모이 한 알에 퍼지는 미신'],
- column:['줄바꿈으로 사건을 바꾸는 신문',0,0],
- town:['걷기를 금지하자 춤추는 주민들',1,0],
- mirror:['자르면 남은 반쪽이 두 배로',2,0],
- stars:['별가루를 먹고 자라는 별자리',0,1],
- habit:['내 춤을 외운 짐승을 따돌려요',1,1],
- groove:['한 바퀴 뒤엔 내가 판 홈이 장애물',2,1],
- water:['물감을 거꾸로 저어 물고기 구출',0,2],
- slime:['신경을 이으면 날개가 돋을지도',1,2],
- candy:['별사탕이 일으킨 바람으로 별 깨기',2,2]
+ pigeon:'모이 한 알에 퍼지는 미신',
+ column:'줄바꿈으로 사건을 바꾸는 신문',
+ town:'걷기를 금지하자 춤추는 주민들',
+ mirror:'자르면 남은 반쪽이 두 배로',
+ stars:'별가루를 먹고 자라는 별자리',
+ habit:'내 춤을 외운 짐승을 따돌려요',
+ groove:'한 바퀴 뒤엔 내가 판 홈이 장애물',
+ water:'물감을 거꾸로 저어 물고기 구출',
+ slime:'신경을 이으면 날개가 돋을지도',
+ candy:'별사탕이 일으킨 바람으로 별 깨기'
 }
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+const cover=$('.cover')
+const picture=$('#picture .art')
+const pigeonAlt=picture.getAttribute('aria-label')
 let position=0
 const rack=$('#other-games')
-const birdIcon=$('#picture img').cloneNode()
-birdIcon.alt=''
-birdIcon.className='mini-bird'
 const gameRows=stories.map(([key],index)=>{
- const [teaser,col,row]=blurbs[key]
  const button=document.createElement('button')
  button.type='button'
+ button.className=key
  button.setAttribute('aria-controls','headline')
- if(key==='pigeon')button.append(birdIcon)
- else{
-  const icon=document.createElement('span')
-  icon.className='game-icon'
-  icon.style.backgroundPosition=col*50+'% '+row*50+'%'
-  button.append(icon)
- }
- const copy=document.createElement('span')
- const title=document.createElement('b')
- title.textContent=games.find(g=>g[2]===key)[0]
- const line=document.createElement('small')
- line.textContent=teaser
- copy.append(title,line)
- button.append(copy)
+ button.setAttribute('aria-pressed',index===0)
+ button.innerHTML='<span class="art '+key+'" aria-hidden="true"><span></span><span></span><span></span></span><span class="name"><b></b><small></small></span>'
+ button.querySelector('b').textContent=games.find(g=>g[2]===key)[0]
+ button.querySelector('small').textContent=blurbs[key]
  button.addEventListener('click',()=>{
   turn(index-position)
-  const article=$('.front article')
-  const bounds=article.getBoundingClientRect()
+  const bounds=cover.getBoundingClientRect()
   $('#headline').focus({preventScroll:true})
   if(bounds.top<0 || bounds.top>=innerHeight || $('#play').getBoundingClientRect().bottom>innerHeight){
-   article.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   cover.scrollIntoView({block:'start',behavior:calm.matches?'instant':'smooth'})
   }
  })
- button.hidden=index===position
  rack.append(button)
  return button
 })
+// 판이 한 장씩 내려와 제자리에 맞춰 찍힌다.
+function press(art,field){
+ if(calm.matches)return
+ const ease='cubic-bezier(.2,.8,.2,1)'
+ const [body,red,key]=art.children
+ field?.animate({clipPath:['inset(100% 0 0)','inset(0)']},{duration:420,easing:ease})
+ body.animate({opacity:[0,1]},{duration:200})
+ red.animate({opacity:[0,1],transform:['translate(5%,-3%)','none']},{duration:520,delay:120,fill:'backwards',easing:ease})
+ key.animate({opacity:[0,1],transform:['translate(-3%,2%)','none']},{duration:460,delay:240,fill:'backwards',easing:ease})
+}
 function turn(by){
- gameRows[position].hidden=false
+ gameRows[position].setAttribute('aria-pressed',false)
  position=(position+by+stories.length)%stories.length
- gameRows[position].hidden=true
+ gameRows[position].setAttribute('aria-pressed',true)
  const [key,headline,summary]=stories[position]
- const [name,,img,url,alt]=games.find(g=>g[2]===key)
- $('article').classList.toggle('inside',position!==0)
+ const [name,,,url,alt]=games.find(g=>g[2]===key)
+ cover.className='cover '+key+(position?' inside':'')
+ picture.className='art '+key
+ // 비둘기는 삽화만, 나머지는 삽화와 게임 화면을 함께 싣는다.
+ if(position){picture.removeAttribute('role');picture.removeAttribute('aria-label');picture.setAttribute('aria-hidden',true)}
+ else{picture.setAttribute('role','img');picture.setAttribute('aria-label',pigeonAlt);picture.removeAttribute('aria-hidden')}
+ $('#shot').hidden=!position
+ $('#shot').className='shot '+key
+ $('#shot').setAttribute('aria-label',alt)
  $('#title').textContent=name
  $('#headline').innerHTML=headline
  $('#summary').innerHTML=summary
- $('#picture img').src=position?'images/'+img+'.jpg':'images/bird.webp'
- $('#picture img').alt=position?alt:'빨간 발 한쪽을 높이 들고 성큼 걷는 비둘기'
  $('#play').href=url
  $('#pageNo').textContent=String(position+1).padStart(2,'0')+' / '+stories.length
+ press(picture,$('.cover .field'))
 }
+const now=new Date()
+$('#today').dateTime=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
+$('#today').textContent=now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+'일월화수목금토'[now.getDay()]+'요일'
 $('#previous').onclick=()=>turn(-1)
 $('#next').onclick=()=>turn(1)
 const project=key=>projects.find(p=>p[0]===key)
@@ -97,7 +105,7 @@ function showAll(){
 function detail(key){
  const [,category,title,subtitle,body,href]=project(key)
  let content='<h3>'+subtitle+'</h3><p>'+body+'</p>'
- if(href) content+='<a class="link" href="'+href+'" target="_blank" rel="noopener">좌판 둘러보기<i class="out"></i></a>'
+ if(href) content+='<a class="cta" href="'+href+'" target="_blank" rel="noopener">좌판 둘러보기<i class="out"></i></a>'
  if(key==='stall')content+='<div class="listing games">'+stories.map(([slug])=>{
  const [name,,,url]=games.find(g=>g[2]===slug)
  return '<a href="'+url+'" target="_blank" rel="noopener">'+name+'<i class="out"></i></a>'
@@ -110,8 +118,8 @@ document.addEventListener('click',e=>{
  const key=button.dataset.id
  detail(key)
 })
-$('#all').onclick=$('.return').onclick=showAll
-$('#about').onclick=()=>present('만든 사람','사이드브루','<p>이런 게임이 있으면 재밌겠다, 이런 도구가 있으면 내가 쓰겠다 싶을 때 하나씩 만듭니다.</p><p>그렇게 만든 것 중 몇 가지를 골라 이곳에 싣습니다. 첫 면은 문방구 앞에 펼쳐 놓은 놀이 열 가지로 꾸렸어요.</p><button class="link" id="browse">목차 펼치기<i class="right"></i></button>')
+$('#all').onclick=$('#contents').onclick=$('.return').onclick=showAll
+$('#about').onclick=()=>present('만든 사람','사이드브루','<p>이런 게임이 있으면 재밌겠다, 이런 도구가 있으면 내가 쓰겠다 싶을 때 하나씩 만듭니다.</p><p>그렇게 만든 것 중 몇 가지를 골라 이곳에 싣습니다. 첫 면은 문방구 앞에 펼쳐 놓은 놀이 열 가지로 꾸렸어요.</p><button class="cta" id="browse">목차 펼치기<i class="right"></i></button>')
 dialog.addEventListener('click',e=>{
  if(e.target.closest('#browse'))showAll()
  if(e.target===dialog){
@@ -144,6 +152,8 @@ function drawGame(){
  $('#picked').insertAdjacentHTML('beforeend','<i class="out"></i>')
  $('#picked').href=href
  $('#hint').textContent=desc
+ $('#prize').className='art '+id
+ $('#stall').className='lottery '+id
 }
-$('#again').onclick=drawGame
+$('#again').onclick=()=>{drawGame();press($('#prize'))}
 drawGame()
