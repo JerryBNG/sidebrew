@@ -4,21 +4,21 @@
 :root{
  --key:#181512;--red:#c9170c;--sheet:#f3eddf;
  --grain:url(images/paper.webp) 0 0/600px;
- --bold:Gasoek,sans-serif;--body:NotoSans,sans-serif;
+ --bold:Gasoek,sans-serif;--body:NotoSans,sans-serif;--text:NotoSerif,serif;
  --specks:url(images/specks.webp) 0 0/420px;
  --hair:1px solid var(--key);
 }
 /* 삽화판 */
 .pigeon{--plate:url(images/plate-bird.webp);--ratio:1706/922}
-.column{--plate:url(images/plate-column.webp);--shot:url(images/shot-column.webp)}
-.town{--plate:url(images/plate-town.webp);--shot:url(images/shot-town.webp)}
-.mirror{--plate:url(images/plate-mirror.webp);--shot:url(images/shot-mirror.webp)}
-.stars{--plate:url(images/plate-stars.webp);--shot:url(images/shot-stars.webp)}
-.habit{--plate:url(images/plate-habit.webp);--shot:url(images/shot-habit.webp)}
-.groove{--plate:url(images/plate-groove.webp);--shot:url(images/shot-groove.webp)}
-.water{--plate:url(images/plate-water.webp);--shot:url(images/shot-water.webp)}
-.slime{--plate:url(images/plate-slime.webp);--shot:url(images/shot-slime.webp)}
-.candy{--plate:url(images/plate-candy.webp);--shot:url(images/shot-candy.webp)}
+.column{--plate:url(images/plate-column.webp)}
+.town{--plate:url(images/plate-town.webp)}
+.mirror{--plate:url(images/plate-mirror.webp)}
+.stars{--plate:url(images/plate-stars.webp)}
+.habit{--plate:url(images/plate-habit.webp)}
+.groove{--plate:url(images/plate-groove.webp)}
+.water{--plate:url(images/plate-water.webp)}
+.slime{--plate:url(images/plate-slime.webp)}
+.candy{--plate:url(images/plate-candy.webp)}
 .team{--plate:url(images/plate-team.webp);--ratio:1816/866}
 .type{--plate:url(images/plate-type.webp);--ratio:1000/969}
 .planet{--plate:url(images/plate-planet.webp);--ratio:398/404}
@@ -37,17 +37,14 @@ body::after{content:"";position:absolute;inset:0;background:var(--grain);pointer
 [hidden]{display:none!important}
 
 /* 판 겹쳐 찍기: 바탕(종이), 빨강, 먹. 빨강은 살짝 어긋나 있다. */
-.art,.shot{position:relative;display:block}
+.art,.view{position:relative;display:block}
 .art{aspect-ratio:var(--ratio,1)}
-.art>span,.shot>span{position:absolute;inset:0;mask:var(--plate) 0 0/100% 300% no-repeat}
+.art>span,.view>span{position:absolute;inset:0;mask:var(--plate) 0 0/100% 300% no-repeat}
 .art>span:nth-child(1){background:var(--sheet)}
 .art>span:nth-child(2){background:var(--red);mask-position:0 50%;translate:.45% .3%}
 .art>span:nth-child(3){background:var(--key);mask-position:0 100%}
-.shot{aspect-ratio:16/9;background:var(--sheet)}
-.shot>span{mask:var(--shot) 0 0/100% 200% no-repeat;background:var(--red)}
-.shot>span:nth-child(2){background:var(--key);mask-position:0 100%}
 .tint::before{content:"";position:absolute;inset:0;background:var(--key);mask:url(images/field-flat.webp) center/cover;pointer-events:none}
-.field{position:absolute;inset:0;background:var(--key);mask:url(images/field-cover.webp) center bottom/cover}
+.field{position:absolute;inset:0;background:var(--key);mask:url(images/field-wide.webp) center bottom/cover}
 
 i{display:inline-block;flex-shrink:0;width:1em;height:1em;background-color:currentColor;mask:var(--icon) center / contain no-repeat}
 .left{--icon:url(images/arrow-left-bold.svg)}.right{--icon:url(images/arrow-right-bold.svg)}.out{--icon:url(images/arrow-up-right-bold.svg)}.x{--icon:url(images/x-bold.svg)}
@@ -84,35 +81,15 @@ h1 a{display:block}
 #headline:focus{outline:none}
 em{position:relative;font-style:normal}
 em:after{content:"";position:absolute;inset:-.32em -.26em -.11em -.23em;background:var(--red);mask:url(images/marks.webp) center bottom / 176% 206% no-repeat;transform:rotate(-8deg);pointer-events:none}
-.inside em:after{clip-path:inset(24% 0 0);top:-.26em;bottom:-.1em}
-.cover .field{left:52cqw}
-#picture{position:absolute;right:.2cqw;bottom:-1.6cqw;width:55cqw;pointer-events:none;z-index:1}
-.inside #picture{width:37cqw;right:2cqw;bottom:.6cqw}
-#shot{position:absolute;left:35.5cqw;bottom:3.4cqw;width:22cqw;rotate:-4deg;z-index:2;outline:.55cqw solid var(--sheet);box-shadow:0 0 0 calc(.55cqw + 1.5px) var(--key)}
 .lead{position:absolute;left:.6cqw;bottom:6.6cqw;width:31cqw;z-index:2;font-weight:700;font-size:max(16px,1.5cqw);line-height:1.6}
 .lead p{text-wrap:pretty}
-.inside .lead{width:33cqw;bottom:5.6cqw}
 .lead .cta{margin-top:1.4cqw;font-size:max(18px,1.75cqw)}
-nav{position:absolute;left:.6cqw;bottom:1.2cqw;z-index:3;display:flex;gap:1.4cqw;align-items:center;font-weight:900;font-size:max(15px,1.25cqw)}
-nav button{display:inline-flex;gap:.35em;align-items:center;min-height:44px}
-nav button:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 #pageNo{font-weight:700;font-variant-numeric:tabular-nums}
 
 aside{border-top:6px solid;position:relative}
 .stall-head{display:flex;align-items:baseline;gap:20px;padding:12px .6cqw 14px}
 .stall-head h2{font:900 max(24px,2.1cqw)/1.2 var(--body);letter-spacing:-.06em;-webkit-text-stroke:.02em}
 .stall-head .link{margin-left:auto;white-space:nowrap}
-#other-games{display:grid;grid-template-columns:repeat(10,1fr);border-block:var(--hair)}
-#other-games button{position:relative;display:flex;flex-direction:column;text-align:left;padding:10px 9px 14px;line-height:1.3}
-#other-games button+button{border-left:var(--hair)}
-#other-games button[aria-pressed=true]{box-shadow:inset 0 6px var(--red)}
-#other-games button:hover b,#other-games button[aria-pressed=true] b{color:var(--red)}
-#other-games button:focus-visible{z-index:1;outline-offset:-3px}
-#other-games .art{width:82%;margin:0 auto 8px;aspect-ratio:1}
-#other-games .art.pigeon{aspect-ratio:1706/922;width:100%;margin-block:auto}
-#other-games .name{display:block;margin-top:auto;min-height:5.3em}
-#other-games b{display:block;font-weight:900;font-size:16px;letter-spacing:-.05em}
-#other-games small{display:block;font-size:13.5px;line-height:1.4;margin-top:4px;font-weight:600;letter-spacing:-.05em}
 
 /* 2~4면 공통 */
 .spread{margin-top:64px}
@@ -129,7 +106,7 @@ aside{border-top:6px solid;position:relative}
 /* 2면 */
 .poster{position:relative;text-align:center;padding-top:2.6cqw;border-bottom:6px solid}
 .poster>*{position:relative}
-.poster .field{position:absolute;mask-image:url(images/field-wide.webp)}
+.poster .field{position:absolute}
 #league h3{font-size:7.3cqw;line-height:1.12;margin-top:.8cqw}
 .poster .team{width:80cqw;margin:.4cqw auto -.5cqw}
 .story{display:grid;grid-template-columns:1fr 2fr 2fr;gap:3cqw;padding:20px .6cqw 0}
@@ -192,15 +169,10 @@ mark{background:var(--red);color:var(--sheet);padding:.12em 0;box-decoration-bre
 
 footer{display:flex;align-items:center;gap:32px;margin-top:64px;border-top:6px solid;padding-top:18px;font-weight:900;line-height:1.4}
 footer .signature{font:italic 900 44px/1 Bodoni,serif;letter-spacing:-.06em}
+.copyright{font-size:14px;font-weight:600;letter-spacing:-.01em}
 footer button{margin-left:auto}
 footer a:last-child{display:inline-flex;align-items:center;gap:.3em}
 /* 겹쳐 찍은 잉크 견본 */
-.inks{list-style:none;padding:0;display:flex;font-size:13px;line-height:1}
-.inks li{padding-top:34px;width:44px;margin-right:-6px;position:relative;text-align:center;font-weight:700}
-.inks li:before{content:"";position:absolute;top:0;left:7px;width:30px;height:30px;border-radius:50%;background:var(--c);mix-blend-mode:multiply;scale:1.35}
-.inks li:nth-child(1){--c:var(--key)}.inks li:nth-child(2){--c:var(--red)}
-.inks li{padding-top:42px}
-.inks li+li{margin-left:6px}
 
 /* 목차와 소개 */
 body:has(dialog[open]){overflow:hidden}
@@ -223,10 +195,6 @@ dialog p{margin:1em 0}
 .games a{justify-content:space-between}
 
 @media(min-width:781px) and (max-width:1100px){
- #other-games{grid-template-columns:repeat(5,1fr)}
- #other-games button:nth-child(n+6){border-top:var(--hair)}
- #other-games button:nth-child(6){border-left:0}
- #other-games .art{width:60%}
  .stall-head p{font-size:15px}
  .text{columns:1}
  .life .columns{grid-template-columns:1fr 1fr}
@@ -236,7 +204,6 @@ dialog p{margin:1em 0}
  .under{display:block}
  .cover{height:46cqw}
  .lead{bottom:8cqw}
- .inside .lead{width:33cqw}
 }
 @media(max-width:780px){
  body{font-size:16.5px}
@@ -245,28 +212,16 @@ dialog p{margin:1em 0}
  .dateline{grid-template-columns:auto auto auto;justify-content:space-between;font-size:13.5px;border-top-width:4px}
  .dateline button{min-height:44px}
  .cover{height:auto;display:flex;flex-direction:column}
- .cover .field{left:0;top:54cqw;bottom:104px}
  .cover section{position:relative;inset:auto;display:flex;flex-direction:column;padding:4cqw 0 0;min-height:134cqw}
  .kicker{font-size:15px}
  .cover h2{font-size:11.4cqw;line-height:1.16;margin:1.4cqw 0 0 -.4cqw}
  .lead{display:contents}
  .lead p{position:relative;z-index:2;margin-top:3cqw;width:auto;font-size:16px;max-width:23em}
- #picture,.inside #picture{position:relative;inset:auto;width:100%;margin:auto 0 0;order:2}
- .inside #picture{width:60cqw;margin-left:auto;margin-top:auto}
  .lead .cta{order:3;font-size:19px;justify-content:center;margin:4cqw 0 0;position:relative;z-index:2}
- #shot{left:1.5cqw;bottom:23cqw;width:42cqw;outline-width:4px;box-shadow:0 0 0 5.5px var(--key)}
- nav{position:relative;inset:auto;justify-content:space-between;padding:4px 2px;font-size:16px}
  .stall-head{flex-wrap:wrap;gap:4px 12px;padding:14px 0}
  .stall-head h2{font-size:27px}
  .stall-head p{order:3;width:100%;line-height:1.6}
  .stall-head .link{font-size:15px}
- #other-games{grid-template-columns:1fr 1fr}
- #other-games button{flex-direction:row;align-items:center;gap:8px;padding:8px 6px;min-height:76px}
- #other-games button:nth-child(odd){border-left:0}
- #other-games button:nth-child(n+3){border-top:var(--hair)}
- #other-games .art,#other-games .art.pigeon{width:52px;flex:none;margin:0}
- #other-games .name{margin:0;min-height:0}
- #other-games small{font-size:13px;margin-top:2px}
  .spread{margin-top:52px}
  .rule{border-top-width:4px}
  .spread h3,#book h3,#will h3,#rpm h3{font-size:9.4cqw;margin:4px 0 14px}
@@ -299,8 +254,7 @@ dialog p{margin:1em 0}
  .pick{grid-template-columns:27cqw 1fr;gap:14px;min-height:46cqw}
  .lottery-foot{gap:14px}
  footer{flex-wrap:wrap;gap:20px;border-top-width:4px;margin-top:52px}
- footer .signature{width:100%}
- .inks{width:100%}
+ footer .signature,.copyright{width:100%}
  footer button{margin:0 auto 0 0}
  footer button,footer a:last-child{min-height:44px}
 }

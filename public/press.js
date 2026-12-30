@@ -112,53 +112,24 @@ function plates(art,delay=0){
 function opening(){
  go($('h1'),[{clipPath:'inset(-10% 100% -10% -5%)'},{clipPath:'inset(-10% -5%)'}],360,0,'steps(8,end)')
  const end=print(headline,160)
- go($('.cover .field'),[{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0)'}],320,end-120,'steps(7,end)')
- plates(picture,end)
+ go($('.view'),[{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0)'}],320,end-120,'steps(7,end)')
+ plates(picture,end+200)
  circle(end+420)
  go($('.stamp'),[{opacity:0,transform:'rotate(8deg) scale(1.7)'},{opacity:1,transform:'rotate(-6deg) scale(.94)',offset:.7},{opacity:1,transform:'rotate(-6deg)'}],280,end+620)
 }
-// 기사를 넘기면 잉크 롤러가 지나가면서 새 지면을 찍는다.
-let running=[],ghost
-document.addEventListener('turning',()=>{
- ghost?.remove();ghost=null
- if(still())return
- // 롤러가 닿기 전까지 남아 있을 앞 지면의 사본
- const section=$('.cover section')
- const old=getComputedStyle($('#picture'))
- ghost=section.cloneNode(true)
- ghost.className='ghost'
- ghost.querySelectorAll('.sorts,.inkbar').forEach(el=>el.remove())
- ghost.inert=true
- ghost.removeAttribute('aria-live');ghost.setAttribute('aria-hidden',true)
- Object.assign(ghost.querySelector('#picture').style,{width:old.width,height:old.height,margin:old.margin})
-})
-function roll(by){
- running.forEach(a=>a?.cancel())
- if(still())return
- const roller=$('.roller')
- if(ghost)roller.before(ghost)
- const back=by<0
- const w=cover.clientWidth,r=roller.offsetWidth
- const path=[{visibility:'visible',transform:'translateX('+-r+'px)'},{visibility:'visible',transform:'translateX('+w+'px)'}]
- const wipe=[{clipPath:back?'inset(-5% -3% -5% 100%)':'inset(-5% 100% -5% -3%)'},{clipPath:'inset(-5% -3%)'}]
- running=[go(roller,back?path.reverse():path,460,0,'steps(12,end)',{fill:'none'}),go($('.cover section'),wipe,460,0,'steps(12,end)'),ghost?.animate([{clipPath:'inset(-5% -3%)'},{clipPath:back?'inset(-5% 100% -5% -3%)':'inset(-5% -3% -5% 100%)'}],{duration:460,easing:'steps(12,end)',fill:'forwards'})]
- const gone=ghost
- setTimeout(()=>gone?.remove(),470)
- plates(picture,300)
- circle(520)
- go($('#shot'),[{opacity:0,transform:'translateY(-18%) rotate(9deg)'},{opacity:1,transform:'none'}],260,620,'steps(4,end)')
+// 소개 기사를 펴거나 덮을 때 큰 롤러가 화면을 한 번 지나간다.
+function sweep(sheet,back){
+ const path=[{visibility:'visible',transform:'translateX(-100%)'},{visibility:'visible',transform:'translateX(100vw)'}]
+ go($('.sweep'),back?path.reverse():path,460,0,'steps(12,end)',{fill:'none'})
+ go(sheet,[{clipPath:back?'inset(0 -3% 0 103%)':'inset(0 103% 0 -3%)'},{clipPath:'inset(0 -3%)'}],460,0,'steps(12,end)')
 }
-document.addEventListener('turned',e=>{headline.raw=headline.innerHTML;set(headline);roll(e.detail)})
-
-// 휴대폰에서는 표지를 옆으로 밀어서 넘긴다.
-let from
-cover.addEventListener('touchstart',e=>{from=e.touches.length===1?e.touches[0]:null},{passive:true})
-cover.addEventListener('touchend',e=>{
- if(!from)return
- const dx=e.changedTouches[0].clientX-from.clientX,dy=e.changedTouches[0].clientY-from.clientY
- if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.8)turn(dx<0?1:-1)
- from=null
-},{passive:true})
+function openArticle(first){
+ if(still()||first)return
+ sweep($('#article'))
+ document.querySelectorAll('.photo .art').forEach(a=>plates(a,260))
+}
+document.addEventListener('opened',()=>openArticle())
+document.addEventListener('closed',()=>{setAll();if(!still())sweep($('main'),true)})
 
 // 뽑기: 물건이 빠르게 지나가다가 하나가 찍혀 나온다.
 let spinning=false
@@ -228,7 +199,7 @@ setAll()
 const font=document.fonts.load('20px Gasoek','가').catch(()=>{})
 let late=false
 Promise.race([font,new Promise(r=>setTimeout(r,1800)).then(()=>{late=true})]).then(()=>{
- setAll();root.classList.remove('press');opening();watch()
+ setAll();root.classList.remove('press');$('main').hidden?openArticle(true):opening();watch()
  if(late)font.then(setAll)
 })
 let seenWidth=innerWidth

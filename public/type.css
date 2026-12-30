@@ -2,6 +2,7 @@
    표제는 press.js가 줄을 나누고 단 폭에 꽉 채운다. --h는 표제 덩어리의 목표 높이(cqw)다. */
 @font-face{font-family:Gasoek;src:url(fonts/gasoekone.woff2);font-display:swap}
 @font-face{font-family:NotoSans;src:url(fonts/notosanskr.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:NotoSerif;src:url(fonts/notoserifkr.woff2);font-weight:200 900;font-display:swap}
 body{font-weight:450;font-size:16px;line-height:1.7;letter-spacing:-.025em}
 header{height:10.4cqw}
 h1{font-size:11.7cqw}
@@ -17,15 +18,29 @@ em:after{inset:-.2em -.2em -.12em -.16em;transform:rotate(-5deg)}
 .cover h2{--h:26.4;grid-column:1/-1;margin-top:.5cqw}
 .kicker{grid-column:1/-1}
 .kicker,.byline{font-weight:800}
-.cover .field{left:25cqw;top:auto;height:24.6cqw}
-#picture,.inside #picture{position:relative;inset:auto;grid-column:2;grid-row:3;justify-self:end;margin:1.4cqw .6cqw -1.4cqw 0;width:47cqw}
-.inside #picture{width:23.8cqw;margin:1.2cqw 4cqw .4cqw}
-#shot{left:28cqw;bottom:3.6cqw;width:31cqw}
-.lead,.inside .lead{position:static;width:auto;grid-row:3;padding-top:2cqw;font-weight:600}
-nav{bottom:1cqw;left:0}
+.lead{position:static;width:auto;grid-row:3;padding-top:2cqw;font-weight:600}
+/* 표지 사진. 좌판 전경을 2도로 찍고 비둘기가 앞에 선다. */
+#picture{position:relative;grid-column:2;grid-row:3;margin-top:1.8cqw}
+.view{aspect-ratio:2.05;border-bottom:6px solid}
+.view>span{mask:url(images/view-stall.webp) 0 0/100% 200% no-repeat;background:var(--red)}
+.view>span:nth-child(2){background:var(--key);mask-position:0 100%}
+#picture .art{position:absolute;left:-17cqw;bottom:-.7cqw;width:30cqw}
+/* 서브 기사 */
+#other-games{display:grid;grid-template-columns:repeat(5,1fr);border-block:var(--hair)}
+#other-games a{display:flex;flex-direction:column;padding:14px 14px 18px;line-height:1.35;border-left:var(--hair)}
+#other-games a:nth-child(5n+1){border-left:0}
+#other-games a:nth-child(n+6){border-top:var(--hair)}
+#other-games a:focus-visible{outline-offset:-3px}
+#other-games .art{width:52%;margin:auto;aspect-ratio:1}
+#other-games .art.pigeon{aspect-ratio:1706/922;width:84%}
+#other-games .name{margin-top:12px;min-height:7.2em}
+#other-games :is(small,b,.name>span){display:block}
+#other-games small{color:var(--red);font-weight:900;font-size:15px}
+#other-games b{font-weight:900;font-size:max(18px,1.45cqw);line-height:1.3;letter-spacing:-.055em;margin:2px 0 5px}
+#other-games .name>span{font-size:14.5px;font-weight:600;line-height:1.45}
+#other-games a:hover b{color:var(--red)}
 .stall-head{padding-inline:0}
 .stall-head h2{font-weight:900;-webkit-text-stroke:0}
-#other-games b{font-weight:900}
 .rule{background:var(--key);color:var(--sheet);border:0;padding:8px 14px 10px}
 .rule b,.rule h2{font:900 25px/1.2 var(--body);letter-spacing:-.05em}
 .rule b{color:var(--sheet)}
@@ -61,17 +76,22 @@ nav{bottom:1cqw;left:0}
  .cover section{display:flex;min-height:0}
  .cover em:after{clip-path:inset(24% 0 0)}
  .cover h2{--h:68;margin-top:2cqw}
- .cover .field{left:0;top:auto;height:62cqw;bottom:104px}
- .lead,.inside .lead{display:contents}
- #picture{width:100%;margin:2cqw 0 0;height:56cqw}
- .inside #picture{width:58cqw;margin:2cqw 0 0 auto;height:56cqw}
- .inside #picture .art{margin-top:-1cqw}
- #shot{left:1.5cqw;bottom:22cqw;width:46cqw}
+ .lead{display:contents}
+ #picture{margin-top:3cqw}
+ .view{aspect-ratio:1.35;border-bottom-width:4px}
+ .view>span{mask-size:auto 200%;mask-position:62% 0}.view>span:nth-child(2){mask-position:62% 100%}
+ #picture .art{left:-1cqw;bottom:-2cqw;width:50cqw}
+ #other-games{grid-template-columns:1fr}
+ #other-games a:nth-child(n){flex-direction:row;align-items:center;gap:14px;border-left:0;padding:11px 0}
+ #other-games a+a{border-top:var(--hair)}
+ #other-games .art,#other-games .art.pigeon{width:64px;flex:none;margin:0}
+ #other-games .name{margin:0;min-height:0}
+ #other-games b br{display:none}
+ #other-games b{margin:0}
  .rule b,.rule h2{font-size:22px}
  .poster .team{width:100%;margin:1cqw 0 -.5cqw}
  .plate-box,#rpm .plate-box{padding:7cqw 18cqw}
  #diary h3{font-size:12.6cqw}
- nav{inset:auto}
  #talk h3{font-size:7.4cqw}
  .lottery-head h3{font-size:12cqw}
  #will h3,#book h3,#rpm h3{margin:0 0 14px}
@@ -83,18 +103,15 @@ nav{bottom:1cqw;left:0}
 }
 
 /* 모션에 쓰는 부분. 실제 움직임은 press.js에 있다. */
-.cover{overflow:clip;overflow-clip-margin:3cqw;touch-action:pan-y pinch-zoom}
-.roller{position:absolute;z-index:5;top:0;bottom:0;left:0;width:5cqw;background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
+.cover{overflow:clip;overflow-clip-margin:3cqw}
 .art>span:nth-child(2){translate:.45% calc(.3% + var(--slip,0px))}
 mark{background:linear-gradient(var(--red),var(--red)) 0 0/100% 100% no-repeat;box-decoration-break:slice;-webkit-box-decoration-break:slice}
-.wait,.press :is(h1,.stamp,#headline,#picture,.cover .field){visibility:hidden}
+.wait,.press :is(h1,.stamp,#headline,#picture){visibility:hidden}
 .ln{position:relative}
 .spread h3{position:relative}
 .ln>.sorts{position:absolute;inset:0;width:auto;pointer-events:none}
 .sorts>svg{position:absolute;left:0;top:0;width:100%;height:1em;overflow:visible;transform-origin:0 0}
 .sorts text{fill:none;stroke:var(--key);stroke-width:max(1.3px,.15cqw)}
 .inkbar{position:absolute;z-index:3;top:0;left:-.5cqw;right:-.5cqw;height:max(8px,1.1cqw);background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
-.cover .ghost{position:absolute;inset:0;z-index:4;pointer-events:none}
 .stamp:active{transform:rotate(-6deg) scale(.93);transition:none}
-.cta:active,nav button:active,#other-games button:active{translate:0 3px}
-@media(min-width:781px) and (max-width:1100px){.lead,.inside .lead{padding-bottom:52px}}
+.cta:active{translate:0 3px}
