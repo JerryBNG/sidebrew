@@ -56,7 +56,7 @@ function turn(by){
  position=(position+by+stories.length)%stories.length
  gameRows[position].setAttribute('aria-pressed',true)
  const [key,headline,summary]=stories[position]
- const [name,,,url,alt]=games.find(g=>g[2]===key)
+ const [name,,,,alt]=games.find(g=>g[2]===key)
  cover.className='cover '+key+(position?' inside':'')
  picture.className='art '+key
  // 비둘기는 삽화만, 나머지는 삽화와 게임 화면을 함께 싣는다.
@@ -68,7 +68,7 @@ function turn(by){
  $('#title').textContent=name
  $('#headline').innerHTML=headline
  $('#summary').innerHTML=summary
- $('#play').href=url
+ $('#play').href='#/'+key
  $('#pageNo').textContent=String(position+1).padStart(2,'0')+' / '+stories.length
  document.dispatchEvent(new CustomEvent('turned',{detail:by}))
 }
@@ -90,25 +90,9 @@ function present(label,title,body,back=false){
 function showAll(){
  present('사이드브루','전체 목차','<div class="listing">'+order.map((key,i)=>{
  const [id,category,title]=project(key)
- return '<button data-id="'+id+'"><small>'+String(i+1).padStart(2,'0')+'</small><b>'+title+'</b><span>'+category+'</span></button>'
+ return '<a href="#/'+id+'"><small>'+String(i+1).padStart(2,'0')+'</small><b>'+title+'</b><span>'+category+'</span></a>'
  }).join('')+'</div>')
 }
-function detail(key){
- const [,category,title,subtitle,body,href]=project(key)
- let content='<h3>'+subtitle+'</h3><p>'+body+'</p>'
- if(href) content+='<a class="cta" href="'+href+'" target="_blank" rel="noopener">좌판 둘러보기<i class="out"></i></a>'
- if(key==='stall')content+='<div class="listing games">'+stories.map(([slug])=>{
- const [name,,,url]=games.find(g=>g[2]===slug)
- return '<a href="'+url+'" target="_blank" rel="noopener">'+name+'<i class="out"></i></a>'
- }).join('')+'</div>'
- present(category,title,content,true)
-}
-document.addEventListener('click',e=>{
- const button=e.target.closest('[data-id]')
- if(!button)return
- const key=button.dataset.id
- detail(key)
-})
 $('#all').onclick=$('#contents').onclick=$('.return').onclick=showAll
 $('#about').onclick=()=>present('만든 사람','사이드브루','<p>이런 게임이 있으면 재밌겠다, 이런 도구가 있으면 내가 쓰겠다 싶을 때 하나씩 만듭니다.</p><p>그렇게 만든 것 중 몇 가지를 골라 이곳에 싣습니다. 첫 면은 문방구 앞에 펼쳐 놓은 놀이 열 가지로 꾸렸어요.</p><button class="cta" id="browse">목차 펼치기<i class="right"></i></button>')
 dialog.addEventListener('click',e=>{
@@ -120,7 +104,7 @@ dialog.addEventListener('click',e=>{
 })
 $('#close').onclick=()=>dialog.close()
 document.addEventListener('keydown',e=>{
- if($('nav').getBoundingClientRect().bottom<0||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if($('main').hidden||$('nav').getBoundingClientRect().bottom<0||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowLeft')turn(-1)
  if(e.key==='ArrowRight')turn(1)
 })
@@ -137,11 +121,11 @@ function drawGame(){
   }
   if (deck.at(-1)[2]===last) deck.unshift(deck.pop())
  }
- const [name,desc,id,href]=deck.pop()
+ const [name,desc,id]=deck.pop()
  last=id
  $('#picked').textContent=name
- $('#picked').insertAdjacentHTML('beforeend','<i class="out"></i>')
- $('#picked').href=href
+ $('#picked').insertAdjacentHTML('beforeend','<i class="right"></i>')
+ $('#picked').href='#/'+id
  $('#hint').textContent=desc
  $('#prize').className='art '+id
 }

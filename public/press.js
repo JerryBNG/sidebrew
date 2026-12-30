@@ -45,7 +45,7 @@ function set(h){
   l.style.height=sizes[i]*k+'px'
  })
 }
-const setAll=()=>heads.forEach(set)
+const setAll=()=>[...heads,$('#article-title')].forEach(h=>h?.raw&&set(h))
 
 /* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다. 큰 글씨만 매끄럽게 그어지고 찍힌다 ── */
 const still=()=>calm.matches
@@ -150,6 +150,26 @@ function roll(by){
 }
 document.addEventListener('turned',e=>{headline.raw=headline.innerHTML;set(headline);roll(e.detail)})
 
+// 소개 기사를 펴거나 덮을 때 큰 롤러가 화면을 한 번 지나간다.
+function sweep(sheet,back){
+ const path=[{visibility:'visible',transform:'translateX(-100%)'},{visibility:'visible',transform:'translateX(100vw)'}]
+ go($('.sweep'),back?path.reverse():path,460,0,'steps(12,end)',{fill:'none'})
+ go(sheet,[{clipPath:back?'inset(0 -3% 0 103%)':'inset(0 103% 0 -3%)'},{clipPath:'inset(0 -3%)'}],460,0,'steps(12,end)')
+}
+function openArticle(first){
+ const h=$('#article-title')
+ h.raw??=h.innerHTML
+ set(h)
+ if(still())return
+ if(!first)sweep($('#article'))
+ const start=first?0:260
+ print(h,start)
+ go($('.photo .shot'),[{opacity:0},{opacity:1}],240,start+200,'steps(4,end)')
+ document.querySelectorAll('.photo .art').forEach((a,i)=>plates(a,start+300+i*60))
+}
+document.addEventListener('opened',()=>openArticle())
+document.addEventListener('closed',()=>{setAll();if(!still())sweep($('main'),true)})
+
 // 휴대폰에서는 표지를 옆으로 밀어서 넘긴다.
 let from
 cover.addEventListener('touchstart',e=>{from=e.touches.length===1?e.touches[0]:null},{passive:true})
@@ -228,7 +248,7 @@ setAll()
 const font=document.fonts.load('20px Gasoek','가').catch(()=>{})
 let late=false
 Promise.race([font,new Promise(r=>setTimeout(r,1800)).then(()=>{late=true})]).then(()=>{
- setAll();root.classList.remove('press');opening();watch()
+ setAll();root.classList.remove('press');$('main').hidden?openArticle(true):opening();watch()
  if(late)font.then(setAll)
 })
 let seenWidth=innerWidth

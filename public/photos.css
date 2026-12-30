@@ -1,0 +1,25 @@
+/* plates.py가 만든다. 직접 고치지 않는다. */
+.photo-candy-1{--shot:url(images/photo-candy-1.webp);--color:url(images/color-candy-1.webp);--ratio:1200/770}
+.photo-candy-2{--shot:url(images/photo-candy-2.webp);--color:url(images/color-candy-2.webp);--ratio:1200/770}
+.photo-candy-3{--shot:url(images/photo-candy-3.webp);--color:url(images/color-candy-3.webp);--ratio:1200/770}
+.photo-column-1{--shot:url(images/photo-column-1.webp);--color:url(images/color-column-1.webp);--ratio:1200/770}
+.photo-column-2{--shot:url(images/photo-column-2.webp);--color:url(images/color-column-2.webp);--ratio:1200/770}
+.photo-column-3{--shot:url(images/photo-column-3.webp);--color:url(images/color-column-3.webp);--ratio:1200/770}
+.photo-column-4{--shot:url(images/photo-column-4.webp);--color:url(images/color-column-4.webp);--ratio:1200/770}
+.photo-groove-1{--shot:url(images/photo-groove-1.webp);--color:url(images/color-groove-1.webp);--ratio:1200/770}
+.photo-groove-2{--shot:url(images/photo-groove-2.webp);--color:url(images/color-groove-2.webp);--ratio:1200/770}
+.photo-habit-1{--shot:url(images/photo-habit-1.webp);--color:url(images/color-habit-1.webp);--ratio:1200/770}
+.photo-habit-2{--shot:url(images/photo-habit-2.webp);--color:url(images/color-habit-2.webp);--ratio:1200/770}
+.photo-mirror-1{--shot:url(images/photo-mirror-1.webp);--color:url(images/color-mirror-1.webp);--ratio:1200/770}
+.photo-mirror-2{--shot:url(images/photo-mirror-2.webp);--color:url(images/color-mirror-2.webp);--ratio:1200/770}
+.photo-pigeon-1{--shot:url(images/photo-pigeon-1.webp);--color:url(images/color-pigeon-1.webp);--ratio:1200/770}
+.photo-pigeon-2{--shot:url(images/photo-pigeon-2.webp);--color:url(images/color-pigeon-2.webp);--ratio:1200/770}
+.photo-slime-1{--shot:url(images/photo-slime-1.webp);--color:url(images/color-slime-1.webp);--ratio:1200/659}
+.photo-slime-2{--shot:url(images/photo-slime-2.webp);--color:url(images/color-slime-2.webp);--ratio:1200/659}
+.photo-stall-1{--shot:url(images/photo-stall-1.webp);--color:url(images/color-stall-1.webp);--ratio:1200/770}
+.photo-stars-1{--shot:url(images/photo-stars-1.webp);--color:url(images/color-stars-1.webp);--ratio:1200/659}
+.photo-stars-2{--shot:url(images/photo-stars-2.webp);--color:url(images/color-stars-2.webp);--ratio:1200/659}
+.photo-town-1{--shot:url(images/photo-town-1.webp);--color:url(images/color-town-1.webp);--ratio:1200/770}
+.photo-town-2{--shot:url(images/photo-town-2.webp);--color:url(images/color-town-2.webp);--ratio:1200/770}
+.photo-water-1{--shot:url(images/photo-water-1.webp);--color:url(images/color-water-1.webp);--ratio:1200/659}
+.photo-water-2{--shot:url(images/photo-water-2.webp);--color:url(images/color-water-2.webp);--ratio:1200/659}

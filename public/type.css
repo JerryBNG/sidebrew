@@ -87,7 +87,7 @@ nav{bottom:1cqw;left:0}
 .roller{position:absolute;z-index:5;top:0;bottom:0;left:0;width:5cqw;background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
 .art>span:nth-child(2){translate:.45% calc(.3% + var(--slip,0px))}
 mark{background:linear-gradient(var(--red),var(--red)) 0 0/100% 100% no-repeat;box-decoration-break:slice;-webkit-box-decoration-break:slice}
-.wait,.press :is(h1,.stamp,#headline,#picture,.cover .field){visibility:hidden}
+.wait,.press :is(h1,#article-title,.stamp,#headline,#picture,.cover .field){visibility:hidden}
 .ln{position:relative}
 .spread h3{position:relative}
 .ln>.sorts{position:absolute;inset:0;width:auto;pointer-events:none}

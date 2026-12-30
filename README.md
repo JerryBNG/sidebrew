@@ -12,7 +12,7 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 ### 연속 지면
 
-1면의 좌판 한 바퀴에서 게임을 고르면 톱기사가 바뀐다. 전체 작업 목차는 제호 옆 도장이나 맨 아래에서 연다. 전체 목차는 짧은 프로젝트 소개와 놀이 목록을 보여 준다. 2면의 취향리그 가상 출전팀, 3면의 일기장 광고와 4면의 게임 예시는 지면을 위해 작성한 원고다. 출고 전 원고는 public/index.html에서 고친다. 기사 id는 content.js의 작업 id와 일치해야 한다.
+1면의 좌판 한 바퀴에서 게임을 고르면 톱기사가 바뀐다. 전체 작업 목차는 제호 옆 도장이나 맨 아래에서 연다. 전체 목차와 지면의 기사는 모두 작업 소개 기사로 이어진다. 2면의 취향리그 가상 출전팀, 3면의 일기장 광고와 4면의 게임 예시는 지면을 위해 작성한 원고다. 출고 전 원고는 public/index.html에서 고친다. 기사 id는 content.js의 작업 id와 일치해야 한다.
 
 - 삽화와 게임 화면은 리소그래프처럼 잉크별 판으로 나누어 겹쳐 찍는다. 원화는 originals/art, 게임 캡처는 originals/captures에 있고, plates.py가 이를 public/images의 plate-*.webp(바탕, 빨강, 먹)와 shot-*.webp(빨강, 먹)로 만든다. 색은 이미지가 아니라 public/style.css 맨 위의 잉크 변수에서 정한다.
 - 잉크는 먹과 빨강 두 가지만 쓴다. 중간 톤은 field-*.webp 망점으로 낸다. 종이색은 --sheet 값이고, 종이결은 투명한 paper.webp를 화면 전체에 얹은 것이라 종이색만 바꿔도 된다. 단, 종이색을 바꾸면 plates.py의 SHEET 값도 맞추고 다시 실행한다. 빨강을 다른 색으로 바꾸려면 style.css의 --red 값만 고치면 된다.
@@ -22,6 +22,9 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 ### 다음 호 편집
 
+- 작업을 고르면 결과물로 바로 나가지 않고 소개 기사(#/작업id)가 먼저 열린다. 결과물로 가는 길은 기사 끝과 작업 정보란의 바로가기 두 곳이다. 지면은 public/story.js와 public/story.css에서 고친다.
+- 작업 정보는 public/content.js의 facts와 gameFacts에 쓴다. 빈칸은 화면에 나오지 않는다. link를 채우면 바로가기 두 개가 함께 생긴다.
+- 미니게임 소개글과 사진 설명은 content.js의 gameStories에 있다. 게임 화면은 originals/photos에 id-번호.jpg로 두고 plates.py를 실행하면 2도 인쇄판(photo-*.webp), 원래 색(color-*.webp), public/photos.css가 만들어진다.
 - public/content.js의 projects에 공개할 작업만 넣는다. 소개와 선택적인 링크를 수정할 수 있다.
 - public/app.js의 blurbs에 게임별 한 줄 소개를 쓴다. stories에는 기사 제목과 줄바꿈, 강조할 낱말, 짧은 소개를 넣는다. 현재 첫 기사는 비둘기 삽화를 사용한다. 새 기사를 추가할 때는 games에 주소와 설명을 쓰고, originals/captures에 같은 키의 jpg를 두고, 원화를 plates.py 목록에 추가한 뒤 python -m pip install pillow numpy scipy 와 python plates.py 를 실행한다. 마지막으로 style.css에 같은 이름의 클래스를 추가한다.
 - 글자를 바꾼 뒤 처음 쓰는 한글이 있으면 웹폰트도 갱신한다. Python 3 환경에서 python -m pip install fonttools brotli 를 한 번 실행한 다음 python refresh.py 를 실행한다. 새 글자까지 포함되어 다른 기기에서도 같은 모양으로 보인다.
