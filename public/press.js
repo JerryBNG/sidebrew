@@ -47,22 +47,27 @@ function set(h){
 }
 const setAll=()=>heads.forEach(set)
 
-/* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다. 큰 글씨만 매끄럽게 밀린다 ── */
+/* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다. 큰 글씨만 매끄럽게 그어지고 찍힌다 ── */
 const still=()=>calm.matches
 const go=(el,frames,duration,delay=0,easing='steps(5,end)',extra={})=>still()?null:el?.animate(frames,{duration,delay,easing,fill:'backwards',...extra})
-// 큰 글씨는 조판한 뒤 인쇄한다. 잉크를 묻히지 않은 활자가 단 오른쪽에서 밀려와 한 자씩 자리를 채우고,
+// 큰 글씨는 조판한 뒤 인쇄한다. 글자가 놓일 자리에 외곽선이 그어지고,
 // 잉크 막대가 위에서 아래로 지나간 자리부터 먹이 찍혀 나온다. 끝나는 시각을 돌려준다.
+const svg='http://www.w3.org/2000/svg',pen=document.createElement('canvas').getContext('2d')
 function print(h,delay=0){
  const lines=[...h.querySelectorAll('.ln')]
  if(still()||!lines.length)return delay
  const total=lines.reduce((n,l)=>n+l.textContent.replace(/\s/g,'').length,0)
- const gap=Math.min(42,560/total),slide=380
- const ink=delay+total*gap+slide-40
+ const gap=Math.min(28,260/total),draw=720
+ const ink=delay+total*gap+draw-200
  const box=h.getBoundingClientRect(),pass=Math.max(300,Math.min(560,box.height*1.5))
  const made=[];let n=0
  for(const l of lines){
   const text=l.firstChild,at=l.getBoundingClientRect()
-  const type=document.createElement('span'),row=document.createElement('span')
+  const type=document.createElement('span'),row=document.createElementNS(svg,'svg')
+  const size=parseFloat(text.style.fontSize)
+  pen.font='100px Gasoek'
+  const {fontBoundingBoxAscent:up,fontBoundingBoxDescent:down}=pen.measureText('가')
+  const base=size*(.5+(up-down)/200)
   type.className='sorts';type.setAttribute('aria-hidden',true)
   row.style.cssText=text.style.cssText
   type.append(row)
@@ -71,10 +76,11 @@ function print(h,delay=0){
    if(/\s/.test(node.data[i]))continue
    range.setStart(node,i);range.setEnd(node,i+1)
    const x=range.getBoundingClientRect().left-at.left
-   const sort=document.createElement('b')
-   sort.textContent=node.data[i];sort.style.left=x+'px'
+   const sort=document.createElementNS(svg,'text')
+   sort.textContent=node.data[i];sort.setAttribute('x',x);sort.setAttribute('y',base)
+   sort.style.strokeDasharray=size*5
    row.append(sort)
-   go(sort,[{transform:'translateX('+(at.width*1.015-x+4)+'px)'},{transform:'none'}],slide,delay+n++*gap,'cubic-bezier(.2,.75,.25,1)')
+   go(sort,[{strokeDashoffset:size*5,visibility:'visible'},{strokeDashoffset:0,visibility:'visible'}],draw,delay+n++*gap,'cubic-bezier(.45,0,.4,1)')
   }
   l.append(type);made.push(type)
   const start=ink+(at.top-box.top)/box.height*pass,time=at.height/box.height*pass
