@@ -24,6 +24,7 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 - 작업을 고르면 결과물로 바로 나가지 않고 소개 기사(#/작업id)가 먼저 열린다. 결과물로 가는 길은 기사 끝과 작업 정보란의 바로가기 두 곳이다. 지면은 public/story.js와 public/story.css에서 고친다.
 - 작업 정보는 public/content.js의 facts에 쓴다. 빈칸은 화면에 나오지 않는다. link를 채우면 바로가기 두 개가 함께 생긴다.
+- 정보란은 소개 기사 옆 단에 상자 없이 작은 기사로 짜고, 그 아래에 다른 작업 두 편을 짧은 소식으로 싣는다.
 - 좌판과 미니게임 소개글과 사진 설명은 content.js의 gameStories에 있다. 게임 화면은 originals/photos에 id-번호.jpg로 두고 plates.py를 실행하면 원래 색 그대로 photo-*.webp가 만들어진다. 크기가 1180x757이 아니면 size에 적는다.
 - public/content.js의 projects에 공개할 작업만 넣는다. 소개와 선택적인 링크를 수정할 수 있다.
 - public/app.js의 stories에 서브 기사 제목을, blurbs에 게임별 한 줄 소개를 쓴다. 게임을 추가할 때는 content.js의 games와 gameStories에 주소, 소개글, 사진 설명을 쓰고, originals/photos에 화면을, plates.py 목록에 원화를 추가한 뒤 python -m pip install pillow numpy scipy 와 python plates.py 를 실행한다. 마지막으로 style.css에 같은 이름의 클래스를 추가한다.

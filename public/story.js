@@ -50,6 +50,8 @@ function read(key){
  const {headline,text,alt}=printed[key]
  return {name,category,page:sections[key],headline,deck,text,about,facts:facts[key],link:facts[key].link,go:'직접 써보기',photo:plateOf[key]?artHTML(plateOf[key],alt):drawings[key]}
 }
+// 옆 단에 싣는 짧은 소식 두 편. 아래의 이전, 다음 기사와 겹치지 않게 고른다.
+const shorts=key=>[2,3].map(n=>order[(order.indexOf(key)+n)%order.length])
 const button=s=>s.link?'<a class="cta" href="'+s.link+'" target="_blank" rel="noopener">'+s.go+'<i class="out"></i></a>':''
 // 이어 읽을 기사는 목차 순서대로 돈다.
 function neighbours(key){
@@ -64,9 +66,13 @@ function render(key,s){
  +'<h2 id="article-title" tabindex="-1">'+plain(s.headline)+'</h2><p class="deck">'+s.deck+'</p>'
  +(s.shots?s.shots[0]:'<div class="photo tint of-'+key+'">'+s.photo+'</div>')
  +'<div class="words">'+s.text+button(s)+'</div>'+(s.more?'<section class="items" aria-labelledby="items-title"><h3 id="items-title">좌판에 놓인 놀이 열 가지</h3>'+s.more+'</section>':'')+'</div>'
- +'<aside class="info" aria-labelledby="info-title"><h3 id="info-title">작업 정보</h3><p class="name">'+s.name+'</p>'+(s.about?'<p>'+s.about+'</p>':'')
+ +'<aside class="sidecol" aria-label="작업 정보와 다른 기사"><div><section class="info" aria-labelledby="info-title"><p class="slug">작업 정보</p><h3 id="info-title">'+s.name+'</h3>'+(s.about?'<p>'+s.about+'</p>':'')
  +'<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
- +(s.link?'<a class="cta" href="'+s.link+'" target="_blank" rel="noopener">바로가기<i class="out"></i></a>':'')+'</aside></div>'
+ +(s.link?'<a class="link" href="'+s.link+'" target="_blank" rel="noopener">바로가기<i class="out"></i></a>':'')+'</section>'
+ +'<section class="shorts" aria-labelledby="shorts-title"><h3 class="slug" id="shorts-title">다른 소식</h3>'+shorts(key).map(k=>{
+  const n=read(k)
+  return '<a href="#/'+k+'">'+(plateOf[k]?artHTML(plateOf[k]):'')+'<b>'+plain(n.headline)+'</b><span>'+n.name+'. '+n.deck+'</span></a>'
+ }).join('')+'</section></div></aside></div>'
  +'<nav class="turns" aria-label="다른 작업 기사">'+[[before,'이전 기사','left'],[after,'다음 기사','right']].map(([k,label,icon])=>{
   const n=read(k)
   return '<a class="'+icon+'-turn" href="#/'+k+'"><small><i class="'+icon+'"></i>'+label+'</small><b>'+n.name+'</b><span>'+n.deck+'</span></a>'
