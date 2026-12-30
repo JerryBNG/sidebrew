@@ -11,7 +11,7 @@ const stories=[
  ['slime','눈을 달기 전에<br><em>신경</em>부터 잇자','무슨 자극을 어디에 잇느냐에 따라 슬라임에게 날개가 돋기도 합니다.'],
  ['candy','별사탕으로<br>별을 깨는 <em>요령</em>','별사탕을 쭉 밀어 바람으로 숫자 별을 깨세요. 많이 남기면 금박 판박이가 나옵니다.']
 ]
-// 게임별 한 줄 소개. 별색은 style.css의 같은 이름 클래스에서 정한다.
+// 게임별 한 줄 소개
 const blurbs={
  pigeon:'모이 한 알에 퍼지는 미신',
  column:'줄바꿈으로 사건을 바꾸는 신문',
@@ -153,7 +153,6 @@ function drawGame(){
  $('#picked').href=href
  $('#hint').textContent=desc
  $('#prize').className='art '+id
- $('#stall').className='lottery '+id
 }
 $('#again').onclick=()=>{drawGame();press($('#prize'))}
 drawGame()

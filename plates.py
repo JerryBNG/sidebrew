@@ -3,7 +3,7 @@
 originals/art, originals/captures 를 읽어 public/images/plate-*.webp, shot-*.webp, marks.webp 를 만든다.
 한 파일 안에 판을 세로로 쌓고, 색은 style.css 에서 입힌다.
   plate: 바탕판(윤곽 안쪽), 빨강판, 먹판
-  shot : 별색판, 먹판
+  shot : 빨강판, 먹판
 실행: python -m pip install pillow numpy scipy && python plates.py
 """
 from pathlib import Path
@@ -79,19 +79,20 @@ def capture(path):
     lo, hi = np.percentile(lum, [3, 97])
     lum = np.clip((lum - lo) / (hi - lo), 0, 1)
     lum = np.clip(lum + (lum - nd.gaussian_filter(lum, 3)) * 1.4, 0, 1)
-    sat = rgb.max(2) - rgb.min(2)
-    dark = np.clip(1.02 - lum * 1.5, 0, 1)
-    spot = np.clip((1 - lum) * .8 + sat * .75, 0, 1)
+    # 원래 붉은 곳만 빨강판에 싣고, 그만큼 먹을 덜어 낸다
+    spot = np.clip((rgb[..., 0] - rgb[..., 1:].max(2)) * 3 - .25, 0, 1)
+    dark = np.clip(1.04 - lum * 1.12 - spot * .45, 0, 1)
     save("shot-" + path.stem, [screen(spot, 75, 5), screen(dark, 45, 5)])
 
 
 def tiles():
-    # 망점 농담. 가로로 반복해서 쓴다.
+    # 망점 농담. halftone은 위에서 아래로 짙어지고 tint는 고르다. 반복해서 쓴다.
     pitch, h = 14, 1400
     y, x = np.mgrid[:h, :pitch * 2]
-    ramp = np.linspace(0, 1.12, h)[:, None] ** 1.15
     cell = .5 + (np.cos((x + y) * np.pi / pitch) + np.cos((x - y) * np.pi / pitch)) / 4
-    save("halftone", [smooth(ramp - (1 - cell), -.07, .07) * (ramp > .035)])
+    ramp = .46 * np.linspace(0, 1, h)[:, None] ** 1.1
+    save("halftone", [smooth(ramp - (1 - cell), -.05, .05) * np.clip((ramp - .03) / .03, 0, 1)])
+    save("tint", [smooth(.2 - (1 - cell[:pitch * 2]), -.05, .05)])
     # 잉크가 덜 묻은 자리. 종이색이라 인쇄된 곳에서만 보인다.
     rng = np.random.default_rng(7)
     n = 640
