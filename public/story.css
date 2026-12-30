@@ -39,14 +39,14 @@ figcaption{font-size:14.5px;font-weight:600;line-height:1.55;padding-top:9px}
 .info dt{font-weight:900;color:var(--red)}.info dd{margin:0;font-weight:700}
 .info dd a{text-decoration:underline;text-underline-offset:.2em}
 .info .cta{display:flex;justify-content:space-between;margin-top:20px}
-.shelf{margin-top:48px}
-.shelf h3{font:900 25px/1.3 var(--body);letter-spacing:-.05em;border-top:6px solid;padding:12px 0}
-.shelf ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:var(--hair)}
-.shelf li{border-bottom:var(--hair)}.shelf li:not(:nth-child(5n+1)){border-left:var(--hair)}
-.shelf a{display:flex;flex-direction:column;height:100%;padding:14px 12px 16px;line-height:1.35}
-.shelf .art{width:56%;margin:auto}.shelf .art.pigeon{width:88%}
-.shelf b{font-weight:900;font-size:18px;margin-top:10px}.shelf small{font-size:14px;font-weight:600}
-.shelf a:hover b{color:var(--red)}
+.items{margin-top:44px}
+.items>h3{font:900 24px/1.3 var(--body);letter-spacing:-.05em;border-top:6px solid;padding:12px 0 14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;border-top:var(--hair);padding:22px 0 26px;font-size:16.5px;line-height:1.75;scroll-margin-top:12px;outline:0}
+.item figure{margin:4px 0 0}
+.which{color:var(--red);font-weight:900;font-size:15px;line-height:1.4}
+.item h4{font:900 22px/1.35 var(--body);letter-spacing:-.05em;margin:2px 0 10px}
+.item p+p{margin-top:.7em}
+.item .link{margin-top:14px}
 nav.turns{align-items:stretch;position:static;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-block:6px solid var(--key);border-bottom-width:1px;padding:0;font-size:inherit}
 .turns a{padding:18px 0 24px;line-height:1.4}
 .turns .right-turn{text-align:right;border-left:var(--hair)}
@@ -63,9 +63,8 @@ nav.turns{align-items:stretch;position:static;display:grid;grid-template-columns
  .photo{padding:20px}.photo>.art{width:62cqw}.photo>.team{width:100%}.photo>:is(.team,.gossip){margin-bottom:-21px}
  .words{font-size:17px}.words .cta{display:flex;justify-content:center}
  .info{margin-top:32px}
+ .item{grid-template-columns:1fr;gap:14px}
  .info{position:static}
- .shelf ul{grid-template-columns:1fr 1fr}
- .shelf li:nth-child(n){border-left:0}.shelf li:nth-child(even){border-left:var(--hair)}
  .turns a{padding:14px 10px 18px 0}.turns .right-turn{padding:14px 0 18px 10px}.turns span{display:block;font-size:14.5px;line-height:1.45}
 }
 @media print{.sweep{display:none}}

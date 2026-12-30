@@ -1,9 +1,9 @@
-"""원화와 게임 캡처를 잉크별 인쇄판으로 나눈다.
+"""원화와 표지 사진을 잉크별 인쇄판으로 나눈다.
 
-originals/art, originals/captures, originals/photos 를 읽어 public/images/plate-*.webp, shot-*.webp, photo-*.webp, marks.webp 를 만든다.
+originals/art, originals/photos 를 읽어 public/images/plate-*.webp, view-stall.webp, photo-*.webp, marks.webp 를 만든다.
 한 파일 안에 판을 세로로 쌓고, 색은 style.css 에서 입힌다.
   plate: 바탕판(윤곽 안쪽), 빨강판, 먹판
-  shot : 빨강판, 먹판
+  view : 빨강판, 먹판
   photo: 판을 나누지 않은 원래 화면
 실행: python -m pip install pillow numpy scipy && python plates.py
 """
@@ -14,7 +14,6 @@ from scipy import ndimage as nd
 
 root = Path(__file__).resolve().parent
 art = root / "originals" / "art"
-shots = root / "originals" / "captures"
 out = root / "public" / "images"
 SHEET = (243, 237, 223)  # style.css의 --sheet와 같은 색
 
@@ -91,19 +90,20 @@ def screen(tone, angle, pitch, rough=1, seed=3):
     return np.clip(dots * np.clip(ink, .45, 1) * (1 - holes), 0, 1)
 
 
-def capture(path):
+def view(path):
+    """표지에 크게 찍는 좌판 전경."""
     img = Image.open(path).convert("RGB")
-    w, h = img.size  # 비스듬히 찍힌 가장자리는 잘라 낸다
-    img = img.crop((w * .03, h * .04, w * .97, h * .04 + w * .94 * 9 / 16)).resize((960, 540), Image.LANCZOS)
+    w, h = img.size
+    img = img.crop((0, h * .13, w, h * .13 + w / 2.05)).resize((1800, 878), Image.LANCZOS)
     rgb = np.asarray(img).astype(float) / 255
     lum = rgb @ [.3, .59, .11]
-    lo, hi = np.percentile(lum, [3, 97])
+    lo, hi = np.percentile(lum, [2, 98])
     lum = np.clip((lum - lo) / (hi - lo), 0, 1)
-    lum = np.clip(lum + (lum - nd.gaussian_filter(lum, 3)) * 1.4, 0, 1)
+    lum = np.clip(lum + (lum - nd.gaussian_filter(lum, 4)) * 1.7, 0, 1)
     # 원래 붉은 곳만 빨강판에 싣고, 그만큼 먹을 덜어 낸다
     spot = np.clip((rgb[..., 0] - rgb[..., 1:].max(2)) * 3 - .25, 0, 1)
-    dark = np.clip(1.04 - lum * 1.12 - spot * .45, 0, 1)
-    save("shot-" + path.stem, [screen(spot, 75, 5, .7, 4), screen(dark, 45, 5, .7, 5)])
+    dark = np.clip(1 - lum * 1.14 - spot * .45, 0, 1)
+    save("view-stall", [screen(spot, 75, 6, .7, 4), screen(dark, 45, 6, .7, 5)])
 
 
 def photo(path):
@@ -123,7 +123,6 @@ def tiles():
         ramp *= 1 + .1 * noise(rng, (h, w), 120)
         save(name, [screen(np.clip(ramp, 0, 1), 41, 11, 1.15, seed)])
     field("field-wide", 2400, 1300, -.02, .44, 11)
-    field("field-cover", 1200, 1120, -.02, .44, 12)
     field("field-flat", 1200, 1120, .16, .27, 13)
     # 잉크가 덜 묻은 자리. 종이색이라 인쇄된 곳에서만 보인다.
     rng = np.random.default_rng(7)
@@ -171,8 +170,7 @@ if __name__ == "__main__":
     for i, name in enumerate(["column", "town", "mirror", "stars", "habit", "groove", "water", "slime", "candy"]):
         x, y = i % 3 * 418, i // 3 * 418
         separate("plate-" + name, games.crop((x, y, x + 418, y + 418)), 1000, .02 if name == "water" else .004)
-    for path in sorted(shots.glob("*.jpg")):
-        capture(path)
+    view(root / "originals" / "photos" / "stall-1.jpg")
     for path in sorted((root / "originals" / "photos").glob("*.jpg")):
         photo(path)
     tiles()

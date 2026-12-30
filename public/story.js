@@ -1,5 +1,5 @@
 // 작업 소개 기사. 홈에서 작업을 고르면 결과물로 바로 나가지 않고 이 지면을 먼저 편다.
-// 주소는 #/작업id 이고, 글은 index.html의 기사와 content.js에서 가져온다.
+// 주소는 #/작업id 이고, 좌판 기사 속 게임은 #/stall/게임id 로 바로 찾아간다. 글은 index.html의 기사와 content.js에서 가져온다.
 const articleBox=$('#article')
 const sections={league:2,rpm:2,book:3,diary:3,translate:3,note:3,cinema:3,talk:4,will:4}
 const sectionName=n=>n===1?'틈새 놀이 좌판':$('main .spread:nth-of-type('+(n-1)+') .rule h2').textContent
@@ -25,49 +25,48 @@ const printed=Object.fromEntries(Object.keys(sections).map(key=>{
  return [key,saved]
 }))
 
+// 홈에서 크게 짜던 표제를 한 줄 제목으로 푼다.
+const plain=html=>html.replace(/\s*<br>\s*/g,' ').replace(/<\/?(?:em|strong)>/g,'')
+
 // 게임 화면은 원래 색 그대로 싣는다.
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
 const paragraphs=text=>text.split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')
 const shots=key=>gameStories[key].photos.map((caption,i)=>{
  const name='photo-'+key+'-'+(i+1),[w,h]=gameStories[key].size||[1180,757]
- return '<figure><img src="'+(window.embedded?.[name]||'images/'+name+'.webp')+'" width="'+w+'" height="'+h+'" alt="'+esc(caption)+'"'+(i?' loading="lazy"':'')+'><figcaption aria-hidden="true">'+esc(caption)+'</figcaption></figure>'
+ return '<figure><img src="'+(window.embedded?.[name]||'images/'+name+'.webp')+'" width="'+w+'" height="'+h+'" alt="'+esc(caption)+'"'+(key==='stall'?'':' loading="lazy"')+'><figcaption aria-hidden="true">'+esc(caption)+'</figcaption></figure>'
 })
 
+// 좌판 기사 안에 싣는 게임 소개. 화면은 gameStories의 pick번째 한 장을 쓴다.
+const gameItem=([key,headline])=>{
+ const url=games.find(g=>g[2]===key)[3]
+ return '<section class="item" id="item-'+key+'" tabindex="-1">'+shots(key)[gameStories[key].pick-1]+'<div><p class="which">'+gameName(key)+'</p><h4>'+plain(headline)+'</h4>'+paragraphs(gameStories[key].text)+'<a class="link" href="'+url+'" target="_blank" rel="noopener" aria-label="'+gameName(key)+' 직접 해보기">직접 해보기<i class="out"></i></a></div></section>'
+}
+
 function read(key){
- const story=stories.find(s=>s[0]===key)
- if(story){
-  const [name,,,url]=games.find(g=>g[2]===key)
-  return {name,category:'웹게임',page:1,headline:story[1],deck:blurbs[key],text:paragraphs(gameStories[key].text),about:'',facts:{...gameFacts,...facts[key]},link:url,go:'직접 해보기',shots:shots(key)}
- }
  const found=project(key)
  if(!found)return
  const [,category,name,deck,about]=found
- if(key==='stall')return {name,category,page:1,headline:'틈새 놀이 좌판',deck,text:paragraphs(gameStories.stall.text),about,facts:facts.stall,link:facts.stall.link,go:'좌판 놀러 가기',shots:shots(key)}
+ if(key==='stall')return {name,category,page:1,headline:$('#headline').raw||$('#headline').innerHTML,deck,text:paragraphs(gameStories.stall.text),about,facts:facts.stall,link:facts.stall.link,go:'좌판 놀러 가기',shots:shots(key),more:stories.map(gameItem).join('')}
  const {headline,text,alt}=printed[key]
  return {name,category,page:sections[key],headline,deck,text,about,facts:facts[key],link:facts[key].link,go:'직접 써보기',photo:plateOf[key]?artHTML(plateOf[key],alt):drawings[key]}
 }
 const button=s=>s.link?'<a class="cta" href="'+s.link+'" target="_blank" rel="noopener">'+s.go+'<i class="out"></i></a>':''
-// 이어 읽을 기사: 게임은 게임끼리, 나머지는 목차 순서대로 돈다.
+// 이어 읽을 기사는 목차 순서대로 돈다.
 function neighbours(key){
- const list=stories.some(s=>s[0]===key)?stories.map(s=>s[0]):order
- const at=list.indexOf(key)
- return [list.at(at-1),list[(at+1)%list.length]]
+ const at=order.indexOf(key)
+ return [order.at(at-1),order[(at+1)%order.length]]
 }
-// 홈에서 크게 짜던 표제를 한 줄 제목으로 푼다.
-const plain=html=>html.replace(/\s*<br>\s*/g,' ').replace(/<\/?(?:em|strong)>/g,'')
 function render(key,s){
  const rows=Object.entries(s.facts).filter(([k,v])=>v&&k!=='link')
- const inStall=stories.some(g=>g[0]===key)
  const [before,after]=neighbours(key)
  articleBox.innerHTML='<div class="rule"><b>'+s.page+'면</b><span class="section">'+sectionName(s.page)+'</span><a class="back" href="#top" data-back><i class="left"></i>지면으로 돌아가기</a></div>'
  +'<div class="sheet"><div class="report"><p class="byline">'+s.category+'　/　'+s.name+'</p>'
  +'<h2 id="article-title" tabindex="-1">'+plain(s.headline)+'</h2><p class="deck">'+s.deck+'</p>'
  +(s.shots?s.shots[0]:'<div class="photo tint of-'+key+'">'+s.photo+'</div>')
- +'<div class="words">'+s.text+button(s)+'</div>'+(s.shots?s.shots.slice(1).join(''):'')+'</div>'
+ +'<div class="words">'+s.text+button(s)+'</div>'+(s.more?'<section class="items" aria-labelledby="items-title"><h3 id="items-title">좌판에 놓인 놀이 열 가지</h3>'+s.more+'</section>':'')+'</div>'
  +'<aside class="info" aria-labelledby="info-title"><h3 id="info-title">작업 정보</h3><p class="name">'+s.name+'</p>'+(s.about?'<p>'+s.about+'</p>':'')
- +'<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+(inStall?'<div><dt>묶음</dt><dd><a href="#/stall">틈새 놀이 좌판</a></dd></div>':'')+'</dl>'
+ +'<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
  +(s.link?'<a class="cta" href="'+s.link+'" target="_blank" rel="noopener">바로가기<i class="out"></i></a>':'')+'</aside></div>'
- +(key==='stall'?'<section class="shelf" aria-labelledby="shelf-title"><h3 id="shelf-title">좌판에 놓인 놀이 열 가지</h3><ul>'+stories.map(([k])=>'<li><a href="#/'+k+'">'+artHTML(k)+'<b>'+games.find(g=>g[2]===k)[0]+'</b><small>'+blurbs[k]+'</small></a></li>').join('')+'</ul></section>':'')
  +'<nav class="turns" aria-label="다른 작업 기사">'+[[before,'이전 기사','left'],[after,'다음 기사','right']].map(([k,label,icon])=>{
   const n=read(k)
   return '<a class="'+icon+'-turn" href="#/'+k+'"><small><i class="'+icon+'"></i>'+label+'</small><b>'+n.name+'</b><span>'+n.deck+'</span></a>'
@@ -76,10 +75,14 @@ function render(key,s){
 
 const homeTitle=document.title
 let current=null,homeScroll=0
-function show(key,{top=false,focus=true}={}){
+// 뒤로 갈 때 읽던 자리는 직접 되돌린다.
+history.scrollRestoration='manual'
+function show(key,{part=null,top=false,focus=true}={}){
  const s=key&&read(key)
  const next=s?key:null
- if(next===current){if(top)scrollTo(0,0);return}
+ const item=()=>part&&document.getElementById('item-'+part)
+ const reach=el=>{el.scrollIntoView({block:'start',behavior:'instant'});el.focus({preventScroll:true})}
+ if(next===current){if(item())reach(item());else if(top)scrollTo(0,0);return}
  if(dialog.open)dialog.close()
  if(!current)homeScroll=scrollY
  current=next
@@ -90,7 +93,8 @@ function show(key,{top=false,focus=true}={}){
  if(s){
   render(key,s)
   scrollTo({top:0,behavior:'instant'})
-  if(focus)$('#article-title').focus({preventScroll:true})
+  if(item())reach(item())
+  else if(focus)$('#article-title').focus({preventScroll:true})
   document.dispatchEvent(new Event('opened'))
  }else{
   articleBox.innerHTML=''
@@ -98,21 +102,22 @@ function show(key,{top=false,focus=true}={}){
   scrollTo({top:top?0:homeScroll,behavior:'instant'})
  }
 }
-const keyIn=hash=>hash.match(/^#\/([a-z]+)$/)?.[1]||null
+const placeIn=hash=>hash.match(/^#\/([a-z]+)(?:\/([a-z]+))?$/)?.slice(1)||[null]
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]')
  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
- const hash=link.getAttribute('href'),key=keyIn(hash)
+ const hash=link.getAttribute('href'),[key,part]=placeIn(hash)
  if(!key&&!current)return
  e.preventDefault()
  // 주소를 바꿀 수 없는 미리보기 안에서도 지면은 넘어간다.
  try{history.pushState(null,'',hash)}catch{}
- show(key,{top:!link.hasAttribute('data-back')})
+ show(key,{part,top:!link.hasAttribute('data-back')})
 })
-addEventListener('popstate',()=>show(keyIn(location.hash)))
+addEventListener('popstate',()=>{const [key,part]=placeIn(location.hash);show(key,{part})})
 // 지면의 표제와 그림을 눌러도 소개 기사가 열린다.
 Object.keys(sections).forEach(key=>document.getElementById(key).querySelectorAll('h3,.art').forEach(el=>{
  el.classList.add('opens')
  el.addEventListener('click',()=>{if(!String(getSelection()))document.querySelector('#'+key+' .more').click()})
 }))
-if(keyIn(location.hash))show(keyIn(location.hash),{focus:false})
+const [startKey,startPart]=placeIn(location.hash)
+if(startKey)show(startKey,{part:startPart,focus:false})
