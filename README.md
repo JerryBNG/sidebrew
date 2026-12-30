@@ -27,6 +27,6 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 - 글자를 바꾼 뒤 처음 쓰는 한글이 있으면 웹폰트도 갱신한다. Python 3 환경에서 python -m pip install fonttools brotli 를 한 번 실행한 다음 python refresh.py 를 실행한다. 새 글자까지 포함되어 다른 기기에서도 같은 모양으로 보인다.
 - 판형과 색은 public/style.css, 표제 조판과 모션에 쓰는 모양은 public/type.css에서 조정한다. 두 파일이 겹치면 type.css가 우선한다.
 - 표제는 public/press.js가 자동으로 줄을 나누고 단 폭에 꽉 채운다. 덩어리 높이는 type.css의 --h 값이다. 붙여 두고 싶은 낱말은 &nbsp;로 잇는다.
-- 인쇄 모션(첫 장 찍기, 잉크 롤러로 넘기기, 스크롤할 때 찍히는 표제와 삽화, 뽑기)도 press.js에 있다. 기기에서 동작 줄이기를 켜면 모두 꺼진다.
+- 인쇄 모션(활자가 한 자씩 짜인 뒤 잉크가 찍혀 나오는 표제, 첫 장 찍기, 잉크 롤러로 넘기기, 스크롤할 때 찍히는 삽화, 뽑기)도 press.js에 있다. 기기에서 동작 줄이기를 켜면 모두 꺼진다.
 - 제호는 Bodoni Moda Italic 900, 표제와 광고는 Gasoek One, 본문과 작은 제목은 Noto Sans KR이다. 이전에 쓰던 Noto Serif KR과 Black Han Sans 원본은 originals에 남겨 두었다.
 - originals에는 Google Fonts의 원본 TTF가 들어 있다. 각 글꼴은 SIL OFL 1.1을 따르며 웹용 WOFF2와 라이선스는 public/fonts에 있다. 화살표와 닫기 아이콘은 Phosphor Icons이며 라이선스는 public/images에 있다.

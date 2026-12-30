@@ -88,6 +88,12 @@ nav{bottom:1cqw;left:0}
 .art>span:nth-child(2){translate:.45% calc(.3% + var(--slip,0px))}
 mark{background:linear-gradient(var(--red),var(--red)) 0 0/100% 100% no-repeat;box-decoration-break:slice;-webkit-box-decoration-break:slice}
 .wait,.press :is(h1,.stamp,#headline,#picture,.cover .field){visibility:hidden}
+.ln{position:relative}
+.spread h3{position:relative}
+.ln>.sorts{position:absolute;inset:0;width:auto;pointer-events:none}
+.sorts>span{position:absolute;inset:0;height:1em;transform-origin:0 0}
+.sorts b{position:absolute;top:0;font-weight:400;color:transparent;-webkit-text-stroke:max(1px,.12cqw) var(--key)}
+.inkbar{position:absolute;z-index:3;top:0;left:-.5cqw;right:-.5cqw;height:max(8px,1.1cqw);background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
 .cover .ghost{position:absolute;inset:0;z-index:4;pointer-events:none}
 .stamp:active{transform:rotate(-6deg) scale(.93);transition:none}
 .cta:active,nav button:active,#other-games button:active{translate:0 3px}

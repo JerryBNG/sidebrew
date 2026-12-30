@@ -47,18 +47,46 @@ function set(h){
 }
 const setAll=()=>heads.forEach(set)
 
-/* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다 ── */
+/* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다. 큰 글씨만 매끄럽게 밀린다 ── */
 const still=()=>calm.matches
 const go=(el,frames,duration,delay=0,easing='steps(5,end)',extra={})=>still()?null:el?.animate(frames,{duration,delay,easing,fill:'backwards',...extra})
-// 활자가 한 줄씩 내리찍힌다.
-function stampLines(h,delay=0){
+// 큰 글씨는 조판한 뒤 인쇄한다. 잉크를 묻히지 않은 활자가 단 오른쪽에서 밀려와 한 자씩 자리를 채우고,
+// 잉크 막대가 위에서 아래로 지나간 자리부터 먹이 찍혀 나온다. 끝나는 시각을 돌려준다.
+function print(h,delay=0){
  const lines=[...h.querySelectorAll('.ln')]
- lines.forEach((l,i)=>go(l,[
-  {opacity:0,transform:'translateY(-14%) scale(1.09)',easing:'steps(3,end)'},
-  {opacity:1,transform:'translateY(2%) scale(.985)',offset:.6,easing:'steps(2,end)'},
-  {opacity:1,transform:'none'}
- ],260,delay+i*150,'linear'))
- return delay+lines.length*150+120
+ if(still()||!lines.length)return delay
+ const total=lines.reduce((n,l)=>n+l.textContent.replace(/\s/g,'').length,0)
+ const gap=Math.min(42,560/total),slide=380
+ const ink=delay+total*gap+slide-40
+ const box=h.getBoundingClientRect(),pass=Math.max(300,Math.min(560,box.height*1.5))
+ const made=[];let n=0
+ for(const l of lines){
+  const text=l.firstChild,at=l.getBoundingClientRect()
+  const type=document.createElement('span'),row=document.createElement('span')
+  type.className='sorts';type.setAttribute('aria-hidden',true)
+  row.style.cssText=text.style.cssText
+  type.append(row)
+  const walk=document.createTreeWalker(text,NodeFilter.SHOW_TEXT),range=document.createRange()
+  for(let node;node=walk.nextNode();)for(let i=0;i<node.length;i++){
+   if(/\s/.test(node.data[i]))continue
+   range.setStart(node,i);range.setEnd(node,i+1)
+   const x=range.getBoundingClientRect().left-at.left
+   const sort=document.createElement('b')
+   sort.textContent=node.data[i];sort.style.left=x+'px'
+   row.append(sort)
+   go(sort,[{transform:'translateX('+(at.width*1.015-x+4)+'px)'},{transform:'none'}],slide,delay+n++*gap,'cubic-bezier(.2,.75,.25,1)')
+  }
+  l.append(type);made.push(type)
+  const start=ink+(at.top-box.top)/box.height*pass,time=at.height/box.height*pass
+  go(text,[{clipPath:'inset(0 -5% 100%)'},{clipPath:'inset(0 -5% 0)'}],time,start,'linear')
+  go(type,[{clipPath:'inset(0 -1% 0 -1%)'},{clipPath:'inset(100% -1% 0 -1%)'}],time,start,'linear',{fill:'both'})
+ }
+ const bar=document.createElement('span')
+ bar.className='inkbar';bar.setAttribute('aria-hidden',true)
+ h.append(bar);made.push(bar)
+ go(bar,[{visibility:'visible',transform:'translateY(-100%)'},{visibility:'visible',transform:'translateY('+box.height+'px)'}],pass,ink,'linear',{fill:'none'})
+ setTimeout(()=>made.forEach(el=>el.remove()),ink+pass+40)
+ return ink+pass
 }
 function circle(delay){
  const em=headline.querySelector('em')
@@ -74,12 +102,10 @@ function plates(art,delay=0){
  go(red,[{opacity:0,transform:'translate(5%,-3.5%)'},{opacity:1,transform:'translate(5%,-3.5%)',offset:.15},{opacity:1,transform:'none'}],420,delay+60)
  go(key,[{opacity:0,transform:'translate(-3%,2.5%)'},{opacity:1,transform:'translate(-3%,2.5%)',offset:.15},{opacity:1,transform:'none'}],420,delay+230)
 }
-const jolt=(el,delay)=>go(el,[{transform:'translateY(5px)'},{transform:'none'}],130,delay,'steps(2,end)',{fill:'none'})
 
 function opening(){
  go($('h1'),[{clipPath:'inset(-10% 100% -10% -5%)'},{clipPath:'inset(-10% -5%)'}],360,0,'steps(8,end)')
- const end=stampLines(headline,240)
- headline.querySelectorAll('.ln').forEach((_,i)=>jolt($('.dateline'),240+i*150+150))
+ const end=print(headline,160)
  go($('.cover .field'),[{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0)'}],320,end-120,'steps(7,end)')
  plates(picture,end)
  circle(end+420)
@@ -95,6 +121,7 @@ document.addEventListener('turning',()=>{
  const old=getComputedStyle($('#picture'))
  ghost=section.cloneNode(true)
  ghost.className='ghost'
+ ghost.querySelectorAll('.sorts,.inkbar').forEach(el=>el.remove())
  ghost.inert=true
  ghost.removeAttribute('aria-live');ghost.setAttribute('aria-hidden',true)
  Object.assign(ghost.querySelector('#picture').style,{width:old.width,height:old.height,margin:old.margin})
@@ -143,7 +170,7 @@ document.addEventListener('draw',e=>{
 const scenes=new Map()
 const scene=(el,run,hide=[el])=>{if(el)scenes.set(el,{run,hide})}
 document.querySelectorAll('.rule').forEach(r=>scene(r,()=>go(r,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],340,0,'steps(9,end)')))
-heads.slice(1).forEach(h=>scene(h,()=>stampLines(h)))
+heads.slice(1).forEach(h=>scene(h,()=>print(h)))
 document.querySelectorAll('.spread .art:not(#prize)').forEach(a=>scene(a,()=>plates(a)))
 scene($('#talk h3'),()=>go($('#talk h3'),[{transform:'scale(0)'},{transform:'scale(1.12)',offset:.7},{transform:'none'}],300,380,'steps(4,end)',{composite:'replace'}))
 scene($('mark'),()=>go($('mark'),[{backgroundSize:'0 100%',color:'#181512'},{backgroundSize:'100% 100%',color:'#f3eddf'}],900,350,'steps(18,end)'),[])
