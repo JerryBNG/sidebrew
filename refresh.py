@@ -4,7 +4,7 @@ import subprocess
 import sys
 root = Path(__file__).resolve().parent
 site = root / "public"
-text = "".join((site / name).read_text(encoding="utf8") for name in ("index.html", "app.js", "content.js"))
-for name in ("bodonimoda", "blackhansans", "notoserifkr"):
+text = "".join((site / name).read_text(encoding="utf8") for name in ("index.html", "app.js", "content.js", "press.js"))
+for name in ("bodonimoda", "gasoekone", "notosanskr"):
     arg = ["--text=SidebrewRPMaker"] if name == "bodonimoda" else ["--text="+''.join(sorted(set(text))), "--unicodes=U+0020-007E"]
     subprocess.run([sys.executable, "-m", "fontTools.subset",str(root/"originals"/(name+".ttf")), *arg, "--layout-features=*", "--flavor=woff2", "--output-file="+str(site/"fonts"/(name+".woff2"))],check=True)

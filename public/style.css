@@ -1,12 +1,10 @@
 @font-face{font-family:Bodoni;src:url(fonts/bodonimoda.woff2);font-weight:100 900;font-style:italic;font-display:swap}
-@font-face{font-family:BlackHan;src:url(fonts/blackhansans.woff2);font-weight:400;font-display:swap}
-@font-face{font-family:NotoSerif;src:url(fonts/notoserifkr.woff2);font-weight:200 900;font-display:swap}
 
 /* 잉크는 먹과 빨강 두 가지뿐이다. 중간 톤은 망점으로만 낸다. */
 :root{
  --key:#181512;--red:#c9170c;--sheet:#f3eddf;
  --grain:url(images/paper.webp) 0 0/600px;
- --bold:BlackHan,sans-serif;--serif:NotoSerif,serif;
+ --bold:Gasoek,sans-serif;--body:NotoSans,sans-serif;
  --specks:url(images/specks.webp) 0 0/420px;
  --hair:1px solid var(--key);
 }
@@ -30,7 +28,7 @@
 
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
-body{position:relative;background:var(--sheet);color:var(--key);font:500 17px/1.75 var(--serif);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:break-word;font-synthesis:none}
+body{position:relative;background:var(--sheet);color:var(--key);font:500 17px/1.75 var(--body);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:break-word;font-synthesis:none}
 button,a{background:none;color:inherit;border:0;border-radius:0;padding:0;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{color:var(--sheet);background:var(--red)}
@@ -54,7 +52,7 @@ body::after{content:"";position:absolute;inset:0;background:var(--grain);pointer
 i{display:inline-block;flex-shrink:0;width:1em;height:1em;background-color:currentColor;mask:var(--icon) center / contain no-repeat}
 .left{--icon:url(images/arrow-left-bold.svg)}.right{--icon:url(images/arrow-right-bold.svg)}.out{--icon:url(images/arrow-up-right-bold.svg)}.x{--icon:url(images/x-bold.svg)}
 .up{--icon:url(images/arrow-left-bold.svg);transform:rotate(90deg)}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:var(--key);color:var(--sheet);font:900 19px/1.2 var(--serif);padding:.72em 1em .8em;transition:background .15s}
+.cta{display:inline-flex;align-items:center;gap:.4em;background:var(--key);color:var(--sheet);font:900 19px/1.2 var(--body);padding:.72em 1em .8em;transition:background .15s}
 .cta:hover{background:var(--red)}
 .link{display:inline-flex;align-items:center;gap:.3em;font-weight:900;border-bottom:2px solid;line-height:1.5}
 .link:hover,footer a:hover,footer button:hover,.dateline button:hover{color:var(--red)}
@@ -82,7 +80,7 @@ h1 a{display:block}
 .cover section{position:absolute;inset:0;padding:1.5cqw .6cqw 0}
 .kicker{color:var(--red);font-weight:900;display:flex;gap:.6em;font-size:max(16px,1.55cqw);line-height:1.3;position:relative;z-index:2}
 .kicker a:hover{text-decoration:underline;text-underline-offset:.2em}
-.cover h2{font:900 7.7cqw/1.1 var(--serif);-webkit-text-stroke:.032em;letter-spacing:-.065em;margin:.5cqw 0 0 -.3cqw;white-space:nowrap;position:relative;z-index:2;width:max-content}
+.cover h2{font:900 7.7cqw/1.1 var(--body);-webkit-text-stroke:.032em;letter-spacing:-.065em;margin:.5cqw 0 0 -.3cqw;white-space:nowrap;position:relative;z-index:2;width:max-content}
 #headline:focus{outline:none}
 em{position:relative;font-style:normal}
 em:after{content:"";position:absolute;inset:-.32em -.26em -.11em -.23em;background:var(--red);mask:url(images/marks.webp) center bottom / 176% 206% no-repeat;transform:rotate(-8deg);pointer-events:none}
@@ -102,7 +100,7 @@ nav button:hover{text-decoration:underline;text-underline-offset:.3em;text-decor
 
 aside{border-top:6px solid;position:relative}
 .stall-head{display:flex;align-items:baseline;gap:20px;padding:12px .6cqw 14px}
-.stall-head h2{font:900 max(24px,2.1cqw)/1.2 var(--serif);letter-spacing:-.06em;-webkit-text-stroke:.02em}
+.stall-head h2{font:900 max(24px,2.1cqw)/1.2 var(--body);letter-spacing:-.06em;-webkit-text-stroke:.02em}
 .stall-head .link{margin-left:auto;white-space:nowrap}
 #other-games{display:grid;grid-template-columns:repeat(10,1fr);border-block:var(--hair)}
 #other-games button{position:relative;display:flex;flex-direction:column;text-align:left;padding:10px 9px 14px;line-height:1.3}
@@ -120,11 +118,11 @@ aside{border-top:6px solid;position:relative}
 .spread{margin-top:64px}
 .rule{display:flex;align-items:center;gap:14px;border-top:6px solid;border-bottom:var(--hair);padding:7px 0 8px;font-weight:900;line-height:1.3}
 .rule b{color:var(--red);font-size:22px}
-.rule h2{font:900 22px/1.3 var(--serif)}
+.rule h2{font:900 22px/1.3 var(--body)}
 .rule span{margin-left:auto;font-size:15px}
 .spread article,.lottery{scroll-margin-top:24px}
 .spread article:focus,.lottery:focus{outline-offset:8px}
-.spread h3{font:900 3.6cqw/1.2 var(--serif);letter-spacing:-.065em;-webkit-text-stroke:.022em;text-wrap:balance}
+.spread h3{font:900 3.6cqw/1.2 var(--body);letter-spacing:-.065em;-webkit-text-stroke:.022em;text-wrap:balance}
 .byline{font-weight:900;color:var(--red);line-height:1.4}
 .spread p+p{margin-top:.7em}
 
@@ -213,8 +211,8 @@ dialog::backdrop{background:#171310aa}
 .tools button:hover{color:var(--red)}
 #close{margin-left:auto;font-size:26px;min-width:40px;justify-content:flex-end}
 .label{color:var(--red);font-weight:900;margin-top:20px}
-#heading{font:900 clamp(32px,6vw,50px)/1.15 var(--serif);letter-spacing:-.065em;-webkit-text-stroke:.022em;margin:4px 0 16px;outline:0}
-dialog h3{font:900 clamp(18px,3vw,22px)/1.45 var(--serif)}
+#heading{font:900 clamp(32px,6vw,50px)/1.15 var(--body);letter-spacing:-.065em;-webkit-text-stroke:.022em;margin:4px 0 16px;outline:0}
+dialog h3{font:900 clamp(18px,3vw,22px)/1.45 var(--body)}
 dialog p{margin:1em 0}
 .listing{margin:20px 0 0;border-top:2px solid}
 .listing>*{display:flex;align-items:center;width:100%;min-height:52px;padding:8px 4px;gap:14px;border-bottom:var(--hair);font-size:18px;text-align:left}

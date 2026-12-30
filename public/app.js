@@ -50,17 +50,8 @@ const gameRows=stories.map(([key],index)=>{
  rack.append(button)
  return button
 })
-// 판이 한 장씩 내려와 제자리에 맞춰 찍힌다.
-function press(art,field){
- if(calm.matches)return
- const ease='cubic-bezier(.2,.8,.2,1)'
- const [body,red,key]=art.children
- field?.animate({clipPath:['inset(100% 0 0)','inset(0)']},{duration:420,easing:ease})
- body.animate({opacity:[0,1]},{duration:200})
- red.animate({opacity:[0,1],transform:['translate(5%,-3%)','none']},{duration:520,delay:120,fill:'backwards',easing:ease})
- key.animate({opacity:[0,1],transform:['translate(-3%,2%)','none']},{duration:460,delay:240,fill:'backwards',easing:ease})
-}
 function turn(by){
+ document.dispatchEvent(new Event('turning'))
  gameRows[position].setAttribute('aria-pressed',false)
  position=(position+by+stories.length)%stories.length
  gameRows[position].setAttribute('aria-pressed',true)
@@ -79,7 +70,7 @@ function turn(by){
  $('#summary').innerHTML=summary
  $('#play').href=url
  $('#pageNo').textContent=String(position+1).padStart(2,'0')+' / '+stories.length
- press(picture,$('.cover .field'))
+ document.dispatchEvent(new CustomEvent('turned',{detail:by}))
 }
 const now=new Date()
 $('#today').dateTime=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
@@ -154,5 +145,5 @@ function drawGame(){
  $('#hint').textContent=desc
  $('#prize').className='art '+id
 }
-$('#again').onclick=()=>{drawGame();press($('#prize'))}
+$('#again').onclick=()=>document.dispatchEvent(new CustomEvent('draw',{detail:drawGame}))
 drawGame()
