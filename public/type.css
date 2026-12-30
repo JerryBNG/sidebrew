@@ -1,0 +1,100 @@
+/* 표제 조판과 인쇄 모션. style.css 다음에 읽는다.
+   표제는 press.js가 줄을 나누고 단 폭에 꽉 채운다. --h는 표제 덩어리의 목표 높이(cqw)다. */
+@font-face{font-family:Gasoek;src:url(fonts/gasoekone.woff2);font-display:swap}
+@font-face{font-family:NotoSans;src:url(fonts/notosanskr.woff2);font-weight:100 900;font-display:swap}
+body{font-weight:450;font-size:16px;line-height:1.7;letter-spacing:-.025em}
+header{height:10.4cqw}
+h1{font-size:11.7cqw}
+.stamp{width:21.4cqw;height:10.3cqw;top:.1cqw;right:0;padding-right:3.8cqw;transform:rotate(-6deg)}
+.stamp strong{font:400 2.5cqw/.95 var(--bold);letter-spacing:-.06em}
+.stamp span{font:800 1.17cqw/1.1 var(--body);margin-top:.4cqw}
+.cover h2,.spread h3{font-family:Gasoek;font-weight:400;-webkit-text-stroke:0;line-height:1;margin:0;width:100%}
+.ln{display:block}
+.ln>span{display:block;width:max-content;white-space:nowrap;line-height:1;letter-spacing:-.015em;transform-origin:0 0}
+em:after{inset:-.2em -.2em -.12em -.16em;transform:rotate(-5deg)}
+.cover{height:auto;display:flow-root}
+.cover section{position:relative;inset:auto;display:grid;grid-template-columns:25cqw minmax(0,1fr);padding:1cqw 0 0}
+.cover h2{--h:26.4;grid-column:1/-1;margin-top:.5cqw}
+.kicker{grid-column:1/-1}
+.kicker,.byline{font-weight:800}
+.cover .field{left:25cqw;top:auto;height:24.6cqw}
+#picture,.inside #picture{position:relative;inset:auto;grid-column:2;grid-row:3;justify-self:end;margin:1.4cqw .6cqw -1.4cqw 0;width:47cqw}
+.inside #picture{width:23.8cqw;margin:1.2cqw 4cqw .4cqw}
+#shot{left:28cqw;bottom:3.6cqw;width:31cqw}
+.lead,.inside .lead{position:static;width:auto;grid-row:3;padding-top:2cqw;font-weight:600}
+nav{bottom:1cqw;left:0}
+.stall-head{padding-inline:0}
+.stall-head h2{font-weight:900;-webkit-text-stroke:0}
+#other-games b{font-weight:900}
+.rule{background:var(--key);color:var(--sheet);border:0;padding:8px 14px 10px}
+.rule b,.rule h2{font:900 25px/1.2 var(--body);letter-spacing:-.05em}
+.rule b{color:var(--sheet)}
+.byline{display:inline-block;background:var(--red);color:var(--sheet);padding:.16em .7em .24em;margin-bottom:12px}
+.poster{text-align:left;padding-top:1.6cqw}
+#league h3{--h:24;font-size:inherit;line-height:1;margin:0}
+.poster .team{width:92cqw;margin:-2.6cqw auto -.5cqw}
+.story{grid-template-columns:1fr 2fr 2fr;padding-inline:0}
+#rpm{grid-template-columns:minmax(0,1fr) 34cqw;gap:3cqw}
+#book .byline,.under .byline{align-self:flex-start;justify-self:start}
+#rpm .plate-box{order:2;padding:4cqw 3cqw}
+#rpm h3{--h:25;margin-bottom:1.6cqw}
+.life .columns{grid-template-columns:minmax(0,28fr) minmax(0,42fr) minmax(0,28fr);gap:2.2cqw}
+#book h3{--h:27;margin-bottom:0}
+#diary{background:var(--specks),var(--key);color:var(--sheet);outline-color:var(--sheet)}
+#diary h3{font:400 6.1cqw/1.04 Gasoek;letter-spacing:-.045em}
+#diary .cat{background:var(--sheet);width:66%;outline:1.4cqw solid var(--sheet);margin:2.6cqw 0}
+#diary .notice{background:var(--red)}
+.briefs h3{--h:5.2;margin:0 0 12px}
+.briefs .byline{margin-bottom:8px}
+#note .pen{display:none}
+#talk h3{font:900 3.7cqw/1.15 var(--body);letter-spacing:-.06em;width:auto}
+#will{min-width:0}
+#will h3{--h:25;margin:0 0 1.4cqw}
+.lottery-head h3{font-size:5.4cqw;margin-top:.3cqw}
+.pick a{font-weight:900}
+#heading{font:400 clamp(34px,6vw,54px)/1.05 Gasoek;-webkit-text-stroke:0}
+@media(min-width:781px) and (max-width:1100px){.life .columns{grid-template-columns:1fr 1.3fr}}
+@media(max-width:780px){
+ header{height:17cqw} h1{font-size:18cqw}
+ .stamp{width:30cqw;height:14.4cqw;top:.8cqw;padding-right:6cqw}
+ .stamp strong{font-size:3.5cqw}.stamp span{font-size:1.65cqw}
+ .cover section{display:flex;min-height:0}
+ .cover em:after{clip-path:inset(24% 0 0)}
+ .cover h2{--h:68;margin-top:2cqw}
+ .cover .field{left:0;top:auto;height:62cqw;bottom:104px}
+ .lead,.inside .lead{display:contents}
+ #picture{width:100%;margin:2cqw 0 0;height:56cqw}
+ .inside #picture{width:58cqw;margin:2cqw 0 0 auto;height:56cqw}
+ .inside #picture .art{margin-top:-1cqw}
+ #shot{left:1.5cqw;bottom:22cqw;width:46cqw}
+ .rule b,.rule h2{font-size:22px}
+ .poster .team{width:100%;margin:1cqw 0 -.5cqw}
+ .plate-box,#rpm .plate-box{padding:7cqw 18cqw}
+ #diary h3{font-size:12.6cqw}
+ nav{inset:auto}
+ #talk h3{font-size:7.4cqw}
+ .lottery-head h3{font-size:12cqw}
+ #will h3,#book h3,#rpm h3{margin:0 0 14px}
+ #league h3{--h:54}
+ #rpm h3{--h:64}
+ #book h3{--h:66}
+ #will h3{--h:66}
+ .briefs h3{--h:19}
+}
+
+/* 모션에 쓰는 부분. 실제 움직임은 press.js에 있다. */
+.cover{overflow:clip;overflow-clip-margin:3cqw;touch-action:pan-y pinch-zoom}
+.roller{position:absolute;z-index:5;top:0;bottom:0;left:0;width:5cqw;background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
+.art>span:nth-child(2){translate:.45% calc(.3% + var(--slip,0px))}
+mark{background:linear-gradient(var(--red),var(--red)) 0 0/100% 100% no-repeat;box-decoration-break:slice;-webkit-box-decoration-break:slice}
+.wait,.press :is(h1,.stamp,#headline,#picture,.cover .field){visibility:hidden}
+.ln{position:relative}
+.spread h3{position:relative}
+.ln>.sorts{position:absolute;inset:0;width:auto;pointer-events:none}
+.sorts>svg{position:absolute;left:0;top:0;width:100%;height:1em;overflow:visible;transform-origin:0 0}
+.sorts text{fill:none;stroke:var(--key);stroke-width:max(1.3px,.15cqw)}
+.inkbar{position:absolute;z-index:3;top:0;left:-.5cqw;right:-.5cqw;height:max(8px,1.1cqw);background:var(--specks),var(--key);visibility:hidden;pointer-events:none}
+.cover .ghost{position:absolute;inset:0;z-index:4;pointer-events:none}
+.stamp:active{transform:rotate(-6deg) scale(.93);transition:none}
+.cta:active,nav button:active,#other-games button:active{translate:0 3px}
+@media(min-width:781px) and (max-width:1100px){.lead,.inside .lead{padding-bottom:52px}}
