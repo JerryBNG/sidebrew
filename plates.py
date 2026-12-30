@@ -8,13 +8,14 @@ originals/art, originals/captures 를 읽어 public/images/plate-*.webp, shot-*.
 """
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 root = Path(__file__).resolve().parent
 art = root / "originals" / "art"
 shots = root / "originals" / "captures"
 out = root / "public" / "images"
+SHEET = (243, 237, 223)  # style.css의 --sheet와 같은 색
 
 
 def smooth(x, lo, hi):
@@ -49,7 +50,10 @@ def separate(name, img, width, smallest=.004):
     sizes = nd.sum(body, parts, range(1, count + 1))
     keep = 1 + np.flatnonzero(sizes > width * width * smallest)
     body = nd.gaussian_filter(np.isin(parts, keep).astype(float), 1)
-    save(name, [body, red, key])
+    # 넓은 잉크 면도 고르지 않게 묻는다
+    rng = np.random.default_rng(width)
+    ink = .95 + .035 * noise(rng, key.shape, 1.2) + .035 * noise(rng, key.shape, 22)
+    save(name, [body, red * np.clip(ink, .7, 1), key * np.clip(ink, .7, 1)])
     print(name, img.size)
 
 
@@ -59,15 +63,31 @@ def marks(name, img):
     save(name, [smooth(1 - np.minimum(g, b), .12, .8)])
 
 
-def screen(tone, angle, pitch):
-    """0~1 농도를 망점으로 바꾼다."""
+def noise(rng, shape, sigma):
+    n = nd.gaussian_filter(rng.standard_normal(shape), sigma, mode="wrap")
+    return n / n.std()
+
+
+def screen(tone, angle, pitch, rough=1, seed=3):
+    """0~1 농도를 망점으로 바꾼다. 점마다 크기와 자리가 조금씩 다르고, 가장자리가 번지고, 잉크가 고르지 않다."""
+    rng = np.random.default_rng(seed)
     h, w = tone.shape
-    y, x = np.mgrid[:h, :w]
+    y, x = np.mgrid[:h, :w].astype(float)
+    # 종이가 밀리면서 생기는 흔들림
+    x += noise(rng, (h, w), pitch * 1.1) * pitch * .055 * rough + noise(rng, (h, w), pitch * 9) * pitch * .16 * rough
+    y += noise(rng, (h, w), pitch * 1.1) * pitch * .055 * rough + noise(rng, (h, w), pitch * 9) * pitch * .16 * rough
     a = np.deg2rad(angle)
     u = (x * np.cos(a) + y * np.sin(a)) * np.pi / pitch
     v = (-x * np.sin(a) + y * np.cos(a)) * np.pi / pitch
     cell = .5 + (np.cos(2 * u) + np.cos(2 * v)) / 4
-    return smooth(tone - (1 - cell), -.13, .13)
+    # 점 크기 편차, 넓은 얼룩, 종이결을 따라 번진 가장자리
+    tone = tone * (1 + rough * (.13 * noise(rng, (h, w), pitch * .7) + .1 * noise(rng, (h, w), pitch * 7)))
+    edge = rough * (.085 * noise(rng, (h, w), .8) + .06 * noise(rng, (h, w), 1.8))
+    dots = smooth(tone - (1 - cell) + edge * (tone > .01), -.1, .1)
+    # 점 안쪽의 잉크 농담과 빠진 자국
+    ink = .86 + rough * (.09 * noise(rng, (h, w), 1.1) + .07 * noise(rng, (h, w), pitch * 4))
+    holes = smooth(noise(rng, (h, w), 1), 2.1, 2.7) * min(rough, 1)
+    return np.clip(dots * np.clip(ink, .45, 1) * (1 - holes), 0, 1)
 
 
 def capture(path):
@@ -82,24 +102,49 @@ def capture(path):
     # 원래 붉은 곳만 빨강판에 싣고, 그만큼 먹을 덜어 낸다
     spot = np.clip((rgb[..., 0] - rgb[..., 1:].max(2)) * 3 - .25, 0, 1)
     dark = np.clip(1.04 - lum * 1.12 - spot * .45, 0, 1)
-    save("shot-" + path.stem, [screen(spot, 75, 5), screen(dark, 45, 5)])
+    save("shot-" + path.stem, [screen(spot, 75, 5, .7, 4), screen(dark, 45, 5, .7, 5)])
 
 
 def tiles():
-    # 망점 농담. halftone은 위에서 아래로 짙어지고 tint는 고르다. 반복해서 쓴다.
-    pitch, h = 14, 1400
-    y, x = np.mgrid[:h, :pitch * 2]
-    cell = .5 + (np.cos((x + y) * np.pi / pitch) + np.cos((x - y) * np.pi / pitch)) / 4
-    ramp = .46 * np.linspace(0, 1, h)[:, None] ** 1.1
-    save("halftone", [smooth(ramp - (1 - cell), -.05, .05) * np.clip((ramp - .03) / .03, 0, 1)])
-    save("tint", [smooth(.2 - (1 - cell[:pitch * 2]), -.05, .05)])
+    # 삽화 뒤에 까는 망점. 반복하지 않도록 면마다 한 장씩 뜬다.
+    def field(name, w, h, top, bottom, seed):
+        rng = np.random.default_rng(seed)
+        ramp = top + (bottom - top) * np.linspace(0, 1, h)[:, None] ** 1.2 * np.ones((1, w))
+        ramp *= 1 + .1 * noise(rng, (h, w), 120)
+        save(name, [screen(np.clip(ramp, 0, 1), 41, 11, 1.15, seed)])
+    field("field-wide", 2400, 1300, -.02, .44, 11)
+    field("field-cover", 1200, 1120, -.02, .44, 12)
+    field("field-flat", 1200, 1120, .16, .27, 13)
     # 잉크가 덜 묻은 자리. 종이색이라 인쇄된 곳에서만 보인다.
     rng = np.random.default_rng(7)
     n = 640
-    fine = nd.gaussian_filter(rng.standard_normal((n, n)), .75, mode="wrap")
-    cloud = nd.gaussian_filter(rng.standard_normal((n, n)), 26, mode="wrap")
-    fine, cloud = fine / fine.std(), cloud / cloud.std()
-    save("specks", [smooth(fine + cloud * .28, 2.05, 2.7)], (255, 245, 228))
+    fine, cloud = noise(rng, (n, n), .75), noise(rng, (n, n), 26)
+    save("specks", [smooth(fine + cloud * .28, 2.05, 2.7)], SHEET)
+    # 종이결. 어두운 알갱이와 섬유, 밝은 섬유를 투명도로 담아 어떤 종이색 위에도 얹는다.
+    n = 900
+    dark = .026 * np.clip(noise(rng, (n, n), .7), 0, 3) + .013 * np.clip(noise(rng, (n, n), 2.2) + .4, 0, 3)
+    dark += .01 * np.clip(noise(rng, (n, n), 34), 0, 3)
+    fibre, light = Image.new("L", (n, n)), Image.new("L", (n, n))
+    for img, count, tones in (fibre, 300, (14, 42)), (light, 340, (24, 66)):
+        pen = ImageDraw.Draw(img)
+        for _ in range(count):
+            x, y = rng.uniform(0, n, 2)
+            t, bend = rng.uniform(0, np.pi), rng.normal(0, .09)
+            pts = []
+            for _ in range(int(rng.integers(3, 10))):
+                pts.append((x, y)); x += 3 * np.cos(t); y += 3 * np.sin(t); t += bend
+            for dx in (-n, 0, n):
+                for dy in (-n, 0, n):
+                    pen.line([(a + dx, b + dy) for a, b in pts], fill=int(rng.integers(*tones)), width=1)
+    dark += np.asarray(fibre) / 255 * .8
+    flecks = noise(rng, (n, n), .9)
+    dark += .3 * smooth(flecks, 4.1, 4.6)
+    light = nd.gaussian_filter(np.asarray(light) / 255., .6) * .9
+    rgba = np.zeros((n, n, 4), "uint8")
+    pale = light > dark
+    rgba[..., :3] = np.where(pale[..., None], (255, 252, 244), (84, 66, 44))
+    rgba[..., 3] = (np.clip(np.maximum(dark, light), 0, .5) * 255 / 5).round() * 5
+    Image.fromarray(rgba).save(out / "paper.webp", lossless=True, method=6)
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@
 
 /* 잉크는 먹과 빨강 두 가지뿐이다. 중간 톤은 망점으로만 낸다. */
 :root{
- --key:#181512;--red:#d3190e;--sheet:#fff5e4;
- --paper:var(--sheet) url(images/paper.webp) repeat center top / 820px;
+ --key:#181512;--red:#c9170c;--sheet:#f3eddf;
+ --grain:url(images/paper.webp) 0 0/600px;
  --bold:BlackHan,sans-serif;--serif:NotoSerif,serif;
  --specks:url(images/specks.webp) 0 0/420px;
  --hair:1px solid var(--key);
@@ -30,10 +30,12 @@
 
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
-body{background:var(--paper);color:var(--key);font:500 17px/1.75 var(--serif);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:break-word;font-synthesis:none}
+body{position:relative;background:var(--sheet);color:var(--key);font:500 17px/1.75 var(--serif);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:break-word;font-synthesis:none}
 button,a{background:none;color:inherit;border:0;border-radius:0;padding:0;text-decoration:none;font:inherit;cursor:pointer;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{color:var(--sheet);background:var(--red)}
+/* 종이결은 인쇄면 위까지 한 장으로 덮는다. */
+body::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none;z-index:9}
 [hidden]{display:none!important}
 
 /* 판 겹쳐 찍기: 바탕(종이), 빨강, 먹. 빨강은 살짝 어긋나 있다. */
@@ -46,8 +48,8 @@ button,a{background:none;color:inherit;border:0;border-radius:0;padding:0;text-d
 .shot{aspect-ratio:16/9;background:var(--sheet)}
 .shot>span{mask:var(--shot) 0 0/100% 200% no-repeat;background:var(--red)}
 .shot>span:nth-child(2){background:var(--key);mask-position:0 100%}
-.tint::before{content:"";position:absolute;inset:0;background:var(--key);mask:url(images/tint.webp) 0 0/14px;pointer-events:none}
-.field{position:absolute;inset:0;background:var(--key);mask:url(images/halftone.webp) repeat-x 0 0/auto 100%}
+.tint::before{content:"";position:absolute;inset:0;background:var(--key);mask:url(images/field-flat.webp) center/cover;pointer-events:none}
+.field{position:absolute;inset:0;background:var(--key);mask:url(images/field-cover.webp) center bottom/cover}
 
 i{display:inline-block;flex-shrink:0;width:1em;height:1em;background-color:currentColor;mask:var(--icon) center / contain no-repeat}
 .left{--icon:url(images/arrow-left-bold.svg)}.right{--icon:url(images/arrow-right-bold.svg)}.out{--icon:url(images/arrow-up-right-bold.svg)}.x{--icon:url(images/x-bold.svg)}
@@ -98,7 +100,7 @@ nav button{display:inline-flex;gap:.35em;align-items:center;min-height:44px}
 nav button:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 #pageNo{font-weight:700;font-variant-numeric:tabular-nums}
 
-aside{border-top:6px solid;position:relative;background:var(--paper);z-index:0}
+aside{border-top:6px solid;position:relative}
 .stall-head{display:flex;align-items:baseline;gap:20px;padding:12px .6cqw 14px}
 .stall-head h2{font:900 max(24px,2.1cqw)/1.2 var(--serif);letter-spacing:-.06em;-webkit-text-stroke:.02em}
 .stall-head .link{margin-left:auto;white-space:nowrap}
@@ -129,7 +131,7 @@ aside{border-top:6px solid;position:relative;background:var(--paper);z-index:0}
 /* 2면 */
 .poster{position:relative;text-align:center;padding-top:2.6cqw;border-bottom:6px solid}
 .poster>*{position:relative}
-.poster .field{position:absolute}
+.poster .field{position:absolute;mask-image:url(images/field-wide.webp)}
 #league h3{font-size:7.3cqw;line-height:1.12;margin-top:.8cqw}
 .poster .team{width:80cqw;margin:.4cqw auto -.5cqw}
 .story{display:grid;grid-template-columns:1fr 2fr 2fr;gap:3cqw;padding:20px .6cqw 0}
@@ -204,9 +206,9 @@ footer a:last-child{display:inline-flex;align-items:center;gap:.3em}
 
 /* 목차와 소개 */
 body:has(dialog[open]){overflow:hidden}
-dialog{background:var(--paper);color:inherit;width:min(660px,94%);max-height:88dvh;padding:0 clamp(20px,5vw,40px) clamp(20px,5vw,40px);border:3px solid;box-shadow:10px 10px var(--red)}
+dialog{background:var(--grain),var(--sheet);color:inherit;width:min(660px,94%);max-height:88dvh;padding:0 clamp(20px,5vw,40px) clamp(20px,5vw,40px);border:3px solid;box-shadow:10px 10px var(--red)}
 dialog::backdrop{background:#171310aa}
-.tools{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:6px solid;padding:12px 0 8px}
+.tools{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--grain),var(--sheet);border-bottom:6px solid;padding:12px 0 8px}
 .tools button{display:inline-flex;align-items:center;gap:.35em;min-height:40px;font-weight:900}
 .tools button:hover{color:var(--red)}
 #close{margin-left:auto;font-size:26px;min-width:40px;justify-content:flex-end}
@@ -245,7 +247,7 @@ dialog p{margin:1em 0}
  .dateline{grid-template-columns:auto auto auto;justify-content:space-between;font-size:13.5px;border-top-width:4px}
  .dateline button{min-height:44px}
  .cover{height:auto;display:flex;flex-direction:column}
- .cover .field{left:0;top:46cqw;bottom:104px}
+ .cover .field{left:0;top:54cqw;bottom:104px}
  .cover section{position:relative;inset:auto;display:flex;flex-direction:column;padding:4cqw 0 0;min-height:134cqw}
  .kicker{font-size:15px}
  .cover h2{font-size:11.4cqw;line-height:1.16;margin:1.4cqw 0 0 -.4cqw}
