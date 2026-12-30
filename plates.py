@@ -3,7 +3,8 @@
 originals/art, originals/captures, originals/photos 를 읽어 public/images/plate-*.webp, shot-*.webp, photo-*.webp, marks.webp 를 만든다.
 한 파일 안에 판을 세로로 쌓고, 색은 style.css 에서 입힌다.
   plate: 바탕판(윤곽 안쪽), 빨강판, 먹판
-  shot, photo : 빨강판, 먹판
+  shot : 빨강판, 먹판
+  photo: 판을 나누지 않은 원래 화면
 실행: python -m pip install pillow numpy scipy && python plates.py
 """
 from pathlib import Path
@@ -106,29 +107,12 @@ def capture(path):
 
 
 def photo(path):
-    """소개 기사에 크게 싣는 게임 화면. 글자가 읽히도록 망을 더 곱게 친다."""
+    """소개 기사에 싣는 게임 화면. 원래 색 그대로 싣고 비스듬히 찍힌 가장자리만 잘라 낸다."""
     img = Image.open(path).convert("RGB")
     w, h = img.size
-    if w < 1000:  # 비스듬히 찍힌 가장자리는 잘라 낸다
+    if w < 1000:
         img = img.crop((w * .025, h * .035, w * .975, h * .945))
-    img.save(out / f"color-{path.stem}.webp", quality=80, method=6)  # 누르면 보여 줄 원래 색
-    img = img.resize((1200, round(img.height * 1200 / img.width)), Image.LANCZOS)
-    rgb = np.asarray(img).astype(float) / 255
-    lum = rgb @ [.3, .59, .11]
-    lo, hi = np.percentile(lum, [2, 98])
-    lum = np.clip((lum - lo) / (hi - lo), 0, 1)
-    lum = np.clip(lum + (lum - nd.gaussian_filter(lum, 3)) * 1.7, 0, 1)
-    spot = np.clip((rgb[..., 0] - rgb[..., 1:].max(2)) * 3 - .25, 0, 1)
-    dark = np.clip(1.02 - lum * 1.14 - spot * .45, 0, 1)
-    save("photo-" + path.stem, [screen(spot, 75, 4, .55, 4), screen(dark, 45, 4, .55, 5)])
-
-
-def photo_styles():
-    rules = ["/* plates.py가 만든다. 직접 고치지 않는다. */"]
-    for path in sorted(out.glob("photo-*.webp")):
-        w, h = Image.open(path).size
-        rules.append(f".{path.stem}{{--shot:url(images/{path.name});--color:url(images/{path.name.replace('photo-', 'color-')});--ratio:{w}/{h // 2}}}")
-    (root / "public" / "photos.css").write_text("\n".join(rules) + "\n", encoding="utf8")
+    img.save(out / f"photo-{path.stem}.webp", quality=80, method=6)
 
 
 def tiles():
@@ -191,5 +175,4 @@ if __name__ == "__main__":
         capture(path)
     for path in sorted((root / "originals" / "photos").glob("*.jpg")):
         photo(path)
-    photo_styles()
     tiles()

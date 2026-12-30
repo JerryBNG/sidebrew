@@ -25,21 +25,24 @@ const printed=Object.fromEntries(Object.keys(sections).map(key=>{
  return [key,saved]
 }))
 
-// 게임 화면은 2도로 찍어 싣고, 누르면 원래 색으로 바뀐다.
+// 게임 화면은 원래 색 그대로 싣는다.
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
 const paragraphs=text=>text.split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')
-const shots=key=>gameStories[key].photos.map((caption,i)=>'<button type="button" class="shot photo-'+key+'-'+(i+1)+'" aria-pressed="false" aria-label="원래 색으로 보기: '+esc(caption)+'"><span></span><span></span><small aria-hidden="true">원래 색</small></button><figcaption>'+esc(caption)+'</figcaption>')
+const shots=key=>gameStories[key].photos.map((caption,i)=>{
+ const name='photo-'+key+'-'+(i+1),[w,h]=gameStories[key].size||[1180,757]
+ return '<figure><img src="'+(window.embedded?.[name]||'images/'+name+'.webp')+'" width="'+w+'" height="'+h+'" alt="'+esc(caption)+'"'+(i?' loading="lazy"':'')+'><figcaption aria-hidden="true">'+esc(caption)+'</figcaption></figure>'
+})
 
 function read(key){
  const story=stories.find(s=>s[0]===key)
  if(story){
   const [name,,,url]=games.find(g=>g[2]===key)
-  return {name,category:'웹게임',page:1,headline:story[1],deck:blurbs[key],text:paragraphs(gameStories[key].text),about:'',facts:{...gameFacts,...facts[key]},link:url,go:'직접 해보기',shots:shots(key),photo:shots(key)[0]+artHTML(key)}
+  return {name,category:'웹게임',page:1,headline:story[1],deck:blurbs[key],text:paragraphs(gameStories[key].text),about:'',facts:{...gameFacts,...facts[key]},link:url,go:'직접 해보기',shots:shots(key)}
  }
  const found=project(key)
  if(!found)return
  const [,category,name,deck,about]=found
- if(key==='stall')return {name,category,page:1,headline:'틈새 놀이 좌판',deck,text:paragraphs(gameStories.stall.text),about,facts:facts.stall,link:facts.stall.link,go:'좌판 놀러 가기',shots:shots(key),photo:shots(key)[0]}
+ if(key==='stall')return {name,category,page:1,headline:'틈새 놀이 좌판',deck,text:paragraphs(gameStories.stall.text),about,facts:facts.stall,link:facts.stall.link,go:'좌판 놀러 가기',shots:shots(key)}
  const {headline,text,alt}=printed[key]
  return {name,category,page:sections[key],headline,deck,text,about,facts:facts[key],link:facts[key].link,go:'직접 써보기',photo:plateOf[key]?artHTML(plateOf[key],alt):drawings[key]}
 }
@@ -50,16 +53,17 @@ function neighbours(key){
  const at=list.indexOf(key)
  return [list.at(at-1),list[(at+1)%list.length]]
 }
+// 홈에서 크게 짜던 표제를 한 줄 제목으로 푼다.
+const plain=html=>html.replace(/\s*<br>\s*/g,' ').replace(/<\/?(?:em|strong)>/g,'')
 function render(key,s){
  const rows=Object.entries(s.facts).filter(([k,v])=>v&&k!=='link')
  const inStall=stories.some(g=>g[0]===key)
  const [before,after]=neighbours(key)
  articleBox.innerHTML='<div class="rule"><b>'+s.page+'면</b><span class="section">'+sectionName(s.page)+'</span><a class="back" href="#top" data-back><i class="left"></i>지면으로 돌아가기</a></div>'
- +'<p class="byline">'+s.category+'　/　'+s.name+'</p>'
- +'<h2 id="article-title" tabindex="-1">'+s.headline+'</h2>'
- +'<div class="sheet"><figure class="photo tint of-'+key+(s.shots?' has-shot':'')+'">'+s.photo+'</figure>'
- +'<div class="prose"><p class="deck">'+s.deck+'</p><div class="words">'+s.text+button(s)+'</div></div>'
- +(s.shots?.length>1?'<div class="strip n'+(s.shots.length-1)+'">'+s.shots.slice(1).map(x=>'<figure>'+x+'</figure>').join('')+'</div>':'')
+ +'<div class="sheet"><div class="report"><p class="byline">'+s.category+'　/　'+s.name+'</p>'
+ +'<h2 id="article-title" tabindex="-1">'+plain(s.headline)+'</h2><p class="deck">'+s.deck+'</p>'
+ +(s.shots?s.shots[0]:'<div class="photo tint of-'+key+'">'+s.photo+'</div>')
+ +'<div class="words">'+s.text+button(s)+'</div>'+(s.shots?s.shots.slice(1).join(''):'')+'</div>'
  +'<aside class="info" aria-labelledby="info-title"><h3 id="info-title">작업 정보</h3><p class="name">'+s.name+'</p>'+(s.about?'<p>'+s.about+'</p>':'')
  +'<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+(inStall?'<div><dt>묶음</dt><dd><a href="#/stall">틈새 놀이 좌판</a></dd></div>':'')+'</dl>'
  +(s.link?'<a class="cta" href="'+s.link+'" target="_blank" rel="noopener">바로가기<i class="out"></i></a>':'')+'</aside></div>'
@@ -104,14 +108,6 @@ document.addEventListener('click',e=>{
  // 주소를 바꿀 수 없는 미리보기 안에서도 지면은 넘어간다.
  try{history.pushState(null,'',hash)}catch{}
  show(key,{top:!link.hasAttribute('data-back')})
-})
-articleBox.addEventListener('click',e=>{
- const shot=e.target.closest('button.shot')
- if(!shot)return
- const on=shot.getAttribute('aria-pressed')!=='true'
- shot.setAttribute('aria-pressed',on)
- shot.setAttribute('aria-label',shot.getAttribute('aria-label').replace(/^.*?:/,(on?'2도 인쇄로 보기':'원래 색으로 보기')+':'))
- shot.querySelector('small').textContent=on?'2도 인쇄':'원래 색'
 })
 addEventListener('popstate',()=>show(keyIn(location.hash)))
 // 지면의 표제와 그림을 눌러도 소개 기사가 열린다.

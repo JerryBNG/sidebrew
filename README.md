@@ -24,7 +24,7 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 - 작업을 고르면 결과물로 바로 나가지 않고 소개 기사(#/작업id)가 먼저 열린다. 결과물로 가는 길은 기사 끝과 작업 정보란의 바로가기 두 곳이다. 지면은 public/story.js와 public/story.css에서 고친다.
 - 작업 정보는 public/content.js의 facts와 gameFacts에 쓴다. 빈칸은 화면에 나오지 않는다. link를 채우면 바로가기 두 개가 함께 생긴다.
-- 미니게임 소개글과 사진 설명은 content.js의 gameStories에 있다. 게임 화면은 originals/photos에 id-번호.jpg로 두고 plates.py를 실행하면 2도 인쇄판(photo-*.webp), 원래 색(color-*.webp), public/photos.css가 만들어진다.
+- 미니게임 소개글과 사진 설명은 content.js의 gameStories에 있다. 게임 화면은 originals/photos에 id-번호.jpg로 두고 plates.py를 실행하면 원래 색 그대로 photo-*.webp가 만들어진다. 크기가 1180x757이 아니면 size에 적는다.
 - public/content.js의 projects에 공개할 작업만 넣는다. 소개와 선택적인 링크를 수정할 수 있다.
 - public/app.js의 blurbs에 게임별 한 줄 소개를 쓴다. stories에는 기사 제목과 줄바꿈, 강조할 낱말, 짧은 소개를 넣는다. 현재 첫 기사는 비둘기 삽화를 사용한다. 새 기사를 추가할 때는 games에 주소와 설명을 쓰고, originals/captures에 같은 키의 jpg를 두고, 원화를 plates.py 목록에 추가한 뒤 python -m pip install pillow numpy scipy 와 python plates.py 를 실행한다. 마지막으로 style.css에 같은 이름의 클래스를 추가한다.
 - 글자를 바꾼 뒤 처음 쓰는 한글이 있으면 웹폰트도 갱신한다. Python 3 환경에서 python -m pip install fonttools brotli 를 한 번 실행한 다음 python refresh.py 를 실행한다. 새 글자까지 포함되어 다른 기기에서도 같은 모양으로 보인다.

@@ -45,7 +45,7 @@ function set(h){
   l.style.height=sizes[i]*k+'px'
  })
 }
-const setAll=()=>[...heads,$('#article-title')].forEach(h=>h?.raw&&set(h))
+const setAll=()=>heads.forEach(set)
 
 /* ── 모션: 인쇄기처럼 뚝뚝 끊어지게(steps) 움직인다. 큰 글씨만 매끄럽게 그어지고 찍힌다 ── */
 const still=()=>calm.matches
@@ -157,15 +157,9 @@ function sweep(sheet,back){
  go(sheet,[{clipPath:back?'inset(0 -3% 0 103%)':'inset(0 103% 0 -3%)'},{clipPath:'inset(0 -3%)'}],460,0,'steps(12,end)')
 }
 function openArticle(first){
- const h=$('#article-title')
- h.raw??=h.innerHTML
- set(h)
- if(still())return
- if(!first)sweep($('#article'))
- const start=first?0:260
- print(h,start)
- go($('.photo .shot'),[{opacity:0},{opacity:1}],240,start+200,'steps(4,end)')
- document.querySelectorAll('.photo .art').forEach((a,i)=>plates(a,start+300+i*60))
+ if(still()||first)return
+ sweep($('#article'))
+ document.querySelectorAll('.photo .art').forEach(a=>plates(a,260))
 }
 document.addEventListener('opened',()=>openArticle())
 document.addEventListener('closed',()=>{setAll();if(!still())sweep($('main'),true)})
