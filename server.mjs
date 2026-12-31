@@ -7,7 +7,7 @@ const mime={webp:'image/webp',css:'text/css',js:'text/javascript',html:'text/htm
 http.createServer((req,res)=>{
   const pathname=req.url.split('?')[0]
   const file=pathname==='/'?'index.html':pathname.slice(1)
-  if(!/^(?:index\.html|(?:style|type|story)\.css|(?:app|press|story)\.js|content\.js|(?:fonts|images)\/[\w-]+\.(?:webp|png|svg|jpg|txt|ttf|woff2))$/.test(file) || !fs.existsSync(file))return res.writeHead(404).end()
+  if(!/^(?:(?:index|banner)\.html|(?:style|type|story|banner)\.css|(?:app|press|story|banner)\.js|content\.js|(?:fonts|images)\/[\w-]+\.(?:webp|png|svg|jpg|txt|ttf|woff2))$/.test(file) || !fs.existsSync(file))return res.writeHead(404).end()
   res.writeHead(200,{'Content-Type':mime[file.split('.').pop()]})
   fs.createReadStream(file).pipe(res)
 }).listen(+arg('--port',4173),arg('--host','127.0.0.1'))

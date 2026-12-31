@@ -34,3 +34,4 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 - 인쇄 모션(외곽선이 제자리에서 그려진 뒤 잉크가 찍혀 나오는 표제, 첫 장 찍기, 잉크 롤러로 기사 펴기, 스크롤할 때 찍히는 삽화, 뽑기)도 press.js에 있다. 기기에서 동작 줄이기를 켜면 모두 꺼진다.
 - 제호는 Bodoni Moda Italic 900, 표제와 광고는 Gasoek One, 읽는 본문과 작은 기사 제목은 Noto Serif KR, 소개 기사 제목과 꼬리표와 정보와 버튼은 Noto Sans KR이다. 이전에 쓰던 Black Han Sans 원본은 originals에 남겨 두었다.
 - originals에는 Google Fonts의 원본 TTF가 들어 있다. 각 글꼴은 SIL OFL 1.1을 따르며 웹용 WOFF2와 라이선스는 public/fonts에 있다. 화살표와 닫기 아이콘은 Phosphor Icons이며 라이선스는 public/images에 있다.
+- 비교용 배너 타일 버전은 /banner.html 이다. 배너 문구와 펼친 요약은 public/banner.js, 모양은 public/banner.css에서 고친다. index.html을 고친 뒤에는 python banner.py 로 banner.html을 다시 만든다. 단일 파일은 python standalone.py banner 로 묶는다.
