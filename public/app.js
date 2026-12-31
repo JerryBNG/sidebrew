@@ -49,7 +49,7 @@ function showAll(){
  }).join('')+'</div>')
 }
 $('#all').onclick=$('#contents').onclick=$('.return').onclick=showAll
-$('#about').onclick=()=>present('만든 사람','사이드브루','<p>이런 게임이 있으면 재밌겠다, 이런 도구가 있으면 내가 쓰겠다 싶을 때 하나씩 만듭니다.</p><p>그렇게 만든 것 중 몇 가지를 골라 이곳에 싣습니다. 첫 면은 문방구 앞에 펼쳐 놓은 놀이 열 가지로 꾸렸어요.</p><button class="cta" id="browse">목차 펼치기<i class="right"></i></button>')
+$('#about').onclick=()=>present('만든 사람','사이드브루','<p>이런 게임이 있으면 재밌겠다, 이런 도구가 있으면 내가 쓰겠다 싶을 때 하나씩 만듭니다.</p><p>그렇게 만든 것 중 몇 가지를 골라 이곳에 싣습니다. 첫 면 맨 위에는 문방구 앞에 펼쳐 놓은 놀이 열 가지를 실었어요.</p><button class="cta" id="browse">목차 펼치기<i class="right"></i></button>')
 dialog.addEventListener('click',e=>{
  if(e.target.closest('#browse'))showAll()
  if(e.target===dialog){

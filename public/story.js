@@ -1,5 +1,5 @@
 // 작업 소개 기사. 홈에서 작업을 고르면 결과물로 바로 나가지 않고 이 지면을 먼저 편다.
-// 주소는 #/작업id 이고, 좌판 기사 속 게임은 #/stall/게임id 로 바로 찾아간다. 글은 index.html의 기사와 content.js에서 가져온다.
+// 주소는 #/작업id 이고, 좌판 기사 속 게임은 #/stall/게임id 로 바로 찾아간다. 글은 classic.html의 기사와 content.js에서 가져온다.
 const articleBox=$('#article')
 const sections={league:2,rpm:2,book:3,diary:3,translate:3,note:3,cinema:3,talk:4,will:4}
 const sectionName=n=>n===1?'틈새 놀이 좌판':$('main .spread:nth-of-type('+(n-1)+') .rule h2').textContent
