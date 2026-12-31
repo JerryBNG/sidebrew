@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidebrew · 사이드브루</title>
 <meta name="description" content="바이브코딩 슬롭 공장, 사이드브루. 이번 호 표지 기사는 틈새 놀이 좌판입니다.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f3eddf">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="story.css">
-<link rel="stylesheet" href="banner.css">
 <script>
 // 첫 장을 찍기 전까지 활자를 잠깐 가린다. 스크립트가 늦거나 멈춰도 3초 뒤에는 보인다.
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('press');setTimeout(()=>document.documentElement.classList.remove('press'),3000)}
@@ -24,8 +24,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 </header>
 <div class="dateline"><time id="today"></time><b>1면</b><button id="contents">전체 작업 목차</button></div>
 <main>
-<div id="wall"></div>
-<div class="source" hidden>
 <div class="front">
 <article class="cover" aria-label="표지 기사">
 <section>
@@ -115,7 +113,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   </div>
  </div>
 </section>
-</div>
 </main>
 <article id="article" aria-labelledby="article-title" hidden></article>
 <footer>
@@ -133,6 +130,5 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 <script src="app.js"></script>
 <script src="story.js"></script>
 <script src="press.js"></script>
-<script src="banner.js"></script>
 </body>
 </html>

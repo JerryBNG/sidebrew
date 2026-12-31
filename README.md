@@ -12,13 +12,17 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 ### 연속 지면
 
-1면 헤드라인은 틈새 놀이 좌판 기사다. 아래 서브 기사에서 게임을 고르면 좌판 기사 안의 해당 소개(#/stall/게임id)로 간다. 게임마다 따로 기사 페이지를 만들지는 않는다. 전체 작업 목차는 제호 옆 도장이나 맨 아래에서 연다. 전체 목차와 지면의 기사는 모두 작업 소개 기사로 이어진다. 2면의 취향리그 가상 출전팀, 3면의 일기장 광고와 4면의 게임 예시는 지면을 위해 작성한 원고다. 출고 전 원고는 public/index.html에서 고친다. 기사 id는 content.js의 작업 id와 일치해야 한다.
+첫 화면(public/index.html)은 작업 10개를 배너 타일로 늘어놓는다. 배너를 누르면 그 줄 바로 아래에 작업 정보가 펼쳐지고, 거기에서 소개 기사로 이어진다. 배너 문구와 펼친 요약은 public/banner.js, 모양은 public/banner.css에서 고친다. index.html은 build.py가 classic.html에서 만드는 파일이므로 직접 고치지 않는다.
+
+이전 첫 화면은 public/classic.html에 남아 있다. 소개 기사의 원고도 이 파일에서 읽는다.
+
+이전 첫 화면의 1면 헤드라인은 틈새 놀이 좌판 기사다. 아래 서브 기사에서 게임을 고르면 좌판 기사 안의 해당 소개(#/stall/게임id)로 간다. 게임마다 따로 기사 페이지를 만들지는 않는다. 전체 작업 목차는 제호 옆 도장이나 맨 아래에서 연다. 전체 목차와 지면의 기사는 모두 작업 소개 기사로 이어진다. 2면의 취향리그 가상 출전팀, 3면의 일기장 광고와 4면의 게임 예시는 지면을 위해 작성한 원고다. 출고 전 원고는 public/classic.html에서 고치고 python build.py 를 실행한다. 기사 id는 content.js의 작업 id와 일치해야 한다.
 
 - 삽화와 표지 사진은 리소그래프처럼 잉크별 판으로 나누어 겹쳐 찍는다. 원화는 originals/art, 게임 화면은 originals/photos에 있고, plates.py가 plate-*.webp(바탕, 빨강, 먹)와 표지 사진 view-stall.webp(빨강, 먹)를 public/images에 만든다. 색은 이미지가 아니라 public/style.css 맨 위의 잉크 변수에서 정한다.
 - 잉크는 먹과 빨강 두 가지만 쓴다. 중간 톤은 field-*.webp 망점으로 낸다. 종이색은 --sheet 값이고, 종이결은 투명한 paper.webp를 화면 전체에 얹은 것이라 종이색만 바꿔도 된다. 단, 종이색을 바꾸면 plates.py의 SHEET 값도 맞추고 다시 실행한다. 빨강을 다른 색으로 바꾸려면 style.css의 --red 값만 고치면 된다.
-- 1면 날짜는 방문한 날의 날짜를 표시한다.
-- 현재 1면의 게임과 4면의 뽑기는 같은 목록을 쓴다. 한 바퀴 다 뽑으면 다시 섞는다.
-- 웹용 글꼴을 갱신한 뒤 단일 파일도 필요하면 python standalone.py 를 실행한다. 생성된 sidebrew-stall.html은 외부 글꼴 요청 없이 작동한다. 외부 게임을 실행할 때는 인터넷 연결이 필요하다.
+- 제호 아래 날짜는 방문한 날의 날짜를 표시한다.
+- 이전 첫 화면의 1면 게임과 4면의 뽑기는 같은 목록을 쓴다. 한 바퀴 다 뽑으면 다시 섞는다.
+- 웹용 글꼴을 갱신한 뒤 단일 파일도 필요하면 python standalone.py 를 실행한다. 생성된 sidebrew-stall.html(이전 첫 화면은 python standalone.py classic 으로 만드는 sidebrew-classic.html)은 외부 글꼴 요청 없이 작동한다. 외부 게임을 실행할 때는 인터넷 연결이 필요하다.
 
 ### 다음 호 편집
 
@@ -34,4 +38,3 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 - 인쇄 모션(외곽선이 제자리에서 그려진 뒤 잉크가 찍혀 나오는 표제, 첫 장 찍기, 잉크 롤러로 기사 펴기, 스크롤할 때 찍히는 삽화, 뽑기)도 press.js에 있다. 기기에서 동작 줄이기를 켜면 모두 꺼진다.
 - 제호는 Bodoni Moda Italic 900, 표제와 광고는 Gasoek One, 읽는 본문과 작은 기사 제목은 Noto Serif KR, 소개 기사 제목과 꼬리표와 정보와 버튼은 Noto Sans KR이다. 이전에 쓰던 Black Han Sans 원본은 originals에 남겨 두었다.
 - originals에는 Google Fonts의 원본 TTF가 들어 있다. 각 글꼴은 SIL OFL 1.1을 따르며 웹용 WOFF2와 라이선스는 public/fonts에 있다. 화살표와 닫기 아이콘은 Phosphor Icons이며 라이선스는 public/images에 있다.
-- 비교용 배너 타일 버전은 /banner.html 이다. 배너 문구와 펼친 요약은 public/banner.js, 모양은 public/banner.css에서 고친다. index.html을 고친 뒤에는 python banner.py 로 banner.html을 다시 만든다. 단일 파일은 python standalone.py banner 로 묶는다.

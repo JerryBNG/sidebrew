@@ -1,8 +1,8 @@
-// 배너 타일 버전. 작업마다 배너 한 장을 붙이고, 누르면 그 줄 바로 아래에 작업 정보를 펼친다.
+// 첫 화면의 배너 타일. 작업마다 배너 한 장을 붙이고, 누르면 그 줄 바로 아래에 작업 정보를 펼친다.
 // 소개 기사와 목차는 story.js와 app.js를 그대로 쓴다. 글자 조판과 인쇄 모션은 press.js에서 가져온다.
 const wall=$('#wall')
 const drawn=name=>'<span class="art '+name+'"><span></span><span></span><span></span></span>'
-// 배너 문구와 그림, 펼쳤을 때 보이는 요약. 줄 순서대로 붙는다. 요약은 content.js와 index.html의 소개글에서 뽑았다.
+// 배너 문구와 그림, 펼쳤을 때 보이는 요약. 줄 순서대로 붙는다. 요약은 content.js와 classic.html의 소개글에서 뽑았다.
 const banners={
  stall:{head:'문방구 앞에 <em>좌판</em>을<br>깔았습니다',art:'<span class="view"><span></span><span></span></span>'+drawn('pigeon'),
   made:['물건 하나에 게임 하나씩, 웹게임 열 가지를 좌판에 펼쳐 놓았습니다.','비둘기 관찰, 줄바꿈 퍼즐, 별자리 기르기처럼 게임마다 하는 일이 다릅니다.','무엇을 할지 못 고르겠으면 뽑기로 정할 수 있습니다.']},

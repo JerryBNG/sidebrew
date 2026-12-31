@@ -1,4 +1,4 @@
-/* 배너 타일 버전. story.css 다음에 읽는다. 12칸 격자에 배너를 줄마다 다른 폭으로 붙인다. */
+/* 첫 화면의 배너 타일. story.css 다음에 읽는다. 12칸 격자에 배너를 줄마다 다른 폭으로 붙인다. */
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .press #wall{visibility:hidden}
 #wall{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
