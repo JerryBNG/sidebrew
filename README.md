@@ -10,6 +10,8 @@
 
 public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 루트에 올린다. 로컬에서 확인하려면 압축을 풀고 최상위 폴더에서 npm run dev를 실행한 뒤 http://127.0.0.1:4173/ 을 연다. Node 이외에 설치할 패키지는 없다.
 
+main에 public 폴더의 변경이 올라가면 .github/workflows/pages.yml이 GitHub Pages로 자동 배포한다. 저장소 Settings의 Pages에서 Source를 GitHub Actions로 골라 두어야 작동한다.
+
 ### 연속 지면
 
 첫 화면(public/index.html)은 작업 10개를 배너 타일로 늘어놓는다. 배너를 누르면 그 줄 바로 아래에 작업 정보가 펼쳐지고, 거기에서 소개 기사로 이어진다. 배너 문구와 펼친 요약은 public/banner.js, 모양은 public/banner.css에서 고친다. index.html은 build.py가 classic.html에서 만드는 파일이므로 직접 고치지 않는다.
