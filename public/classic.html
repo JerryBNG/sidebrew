@@ -126,7 +126,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
       <p class="sb-copy">본 공장은 수익성 검토 없이 신제품을 생산하고 있습니다.<br>모든 제품은 무료이나, <strong>서버비는 유료입니다.</strong></p>
       <div class="sb-sign">사이드브루 슬롭 공장 임직원 일동 <span class="sb-count">(총 1명)</span><span class="sb-seal" aria-hidden="true">공장<br>직인</span></div>
     </div>
-    <a class="sb-ticket" href="https://buymeacoffee.com/sidebrew" target="_blank" rel="noopener noreferrer" aria-label="커피 한 잔 보내기 · Buy Me a Coffee 새 창 열기">
+    <a class="sb-ticket" data-sidebrew-support aria-haspopup="dialog" href="https://buymeacoffee.com/sidebrew" target="_blank" rel="noopener noreferrer" aria-label="커피 한 잔 보내기 · 후원 안내">
       <div class="sb-stub">
         <div class="sb-tag"><span>✦</span>독자 후원권<span>✦</span></div>
         <div class="sb-cup" aria-hidden="true"></div>
@@ -154,5 +154,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 <script src="app.js"></script>
 <script src="story.js"></script>
 <script src="press.js"></script>
+<script async src="/widgets/support.js"></script>
 </body>
 </html>

@@ -12,6 +12,17 @@ public 폴더가 완성된 정적 홈페이지다. 이 폴더의 내용만 웹 �
 
 main에 public 폴더의 변경이 올라가면 .github/workflows/pages.yml이 GitHub Pages로 자동 배포한다. 저장소 Settings의 Pages에서 Source를 GitHub Actions로 골라 두어야 작동한다.
 
+### 공통 후원 창
+
+후원 창의 문구, 번역, 모양과 버튼 동작은 `public/widgets/support.js`에서 관리한다. 다른 사이트에서도 아래 링크와 스크립트를 사용하면 새 버전이 배포되고 캐시가 갱신될 때 함께 바뀐다. 배너 모양은 각 사이트에서 관리한다.
+
+```html
+<a data-sidebrew-support aria-haspopup="dialog" href="https://buymeacoffee.com/sidebrew" target="_blank" rel="noopener noreferrer">제작자에게 커피 사주기</a>
+<script async src="https://sidebrew.kr/widgets/support.js"></script>
+```
+
+스크립트는 페이지당 한 번만 본문 끝에 넣는다. 클릭 시 가장 가까운 lang 속성을 읽는다. 한국어, 영어, 중국어 간체·번체, 일본어, 러시아어, 태국어, 포르투갈어(pt-BR 포함)를 지원한다. 스크립트를 불러오지 못하거나 새 탭으로 직접 열면 원래 링크를 사용하므로 후원 주소를 변경할 때는 각 사이트의 링크도 확인한다.
+
 ### 연속 지면
 
 첫 화면(public/index.html)은 작업 10개를 배너 타일로 늘어놓는다. 배너를 누르면 그 줄 바로 아래에 작업 정보가 펼쳐지고, 거기에서 소개 기사로 이어진다. 배너 문구와 펼친 요약은 public/banner.js, 모양은 public/banner.css에서 고친다. index.html은 build.py가 classic.html에서 만드는 파일이므로 직접 고치지 않는다.
