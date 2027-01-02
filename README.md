@@ -28,6 +28,8 @@ main에 public 폴더의 변경이 올라가면 .github/workflows/pages.yml이 G
 
 ### 다음 호 편집
 
+- 4면 하단 독자 후원 광고의 글과 링크는 public/classic.html의 sb-appeal에서, 모양은 public/coffee.css에서 고친다. python build.py를 실행하면 배너 첫 화면 맨 아래에도 한 번 표시된다.
+
 - 작업을 고르면 결과물로 바로 나가지 않고 소개 기사(#/작업id)가 먼저 열린다. 결과물로 가는 길은 기사 끝과 작업 정보란의 바로가기 두 곳이다. 지면은 public/story.js와 public/story.css에서 고친다.
 - 작업 정보는 public/content.js의 facts에 쓴다. 빈칸은 화면에 나오지 않는다. link를 채우면 바로가기 두 개가 함께 생긴다.
 - 정보란은 소개 기사 옆 단에 상자 없이 작은 기사로 짜고, 그 아래에 다른 작업 두 편을 짧은 소식으로 싣는다.
@@ -38,5 +40,5 @@ main에 public 폴더의 변경이 올라가면 .github/workflows/pages.yml이 G
 - 판형과 색은 public/style.css, 표제 조판과 모션에 쓰는 모양은 public/type.css에서 조정한다. 두 파일이 겹치면 type.css가 우선한다.
 - 표제는 public/press.js가 자동으로 줄을 나누고 단 폭에 꽉 채운다. 덩어리 높이는 type.css의 --h 값이다. 붙여 두고 싶은 낱말은 &nbsp;로 잇는다.
 - 인쇄 모션(외곽선이 제자리에서 그려진 뒤 잉크가 찍혀 나오는 표제, 첫 장 찍기, 잉크 롤러로 기사 펴기, 스크롤할 때 찍히는 삽화, 뽑기)도 press.js에 있다. 기기에서 동작 줄이기를 켜면 모두 꺼진다.
-- 제호는 Bodoni Moda Italic 900, 표제와 광고는 Gasoek One, 읽는 본문과 작은 기사 제목은 Noto Serif KR, 소개 기사 제목과 꼬리표와 정보와 버튼은 Noto Sans KR이다. 이전에 쓰던 Black Han Sans 원본은 originals에 남겨 두었다.
+- 제호는 Bodoni Moda Italic 900, 표제와 광고는 Gasoek One, 읽는 본문과 작은 기사 제목은 Noto Serif KR, 소개 기사 제목과 꼬리표와 정보와 버튼은 Noto Sans KR이다. 독자 후원 광고 표제와 버튼에는 Black Han Sans를 쓴다.
 - originals에는 Google Fonts의 원본 TTF가 들어 있다. 각 글꼴은 SIL OFL 1.1을 따르며 웹용 WOFF2와 라이선스는 public/fonts에 있다. 화살표와 닫기 아이콘은 Phosphor Icons이며 라이선스는 public/images에 있다.

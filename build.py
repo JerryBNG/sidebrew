@@ -10,6 +10,7 @@ def swap(old, new):
 swap('<meta name="robots" content="noindex">\n', '')
 swap('<link rel="stylesheet" href="story.css">', '<link rel="stylesheet" href="story.css">\n<link rel="stylesheet" href="banner.css">')
 swap("<main>", '<main>\n<div id="wall"></div>\n<div class="source" hidden>')
-swap("</main>", "</div>\n</main>")
+# 4면 끝의 후원 광고는 숨기지 않고 배너 아래에 그대로 표시한다.
+swap('<aside class="sb-appeal"', '</div>\n<aside class="sb-appeal"')
 swap('<script src="press.js"></script>', '<script src="press.js"></script>\n<script src="banner.js"></script>')
 (site / "index.html").write_text(page, encoding="utf8")

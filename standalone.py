@@ -8,9 +8,11 @@ def embed(path):
  return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(Path(path).read_bytes()).decode()
 data=Path(name+'.html').read_text(encoding='utf8')
 css=Path('style.css').read_text(encoding='utf8')+Path('type.css').read_text(encoding='utf8')+Path('story.css').read_text(encoding='utf8')+(Path('banner.css').read_text(encoding='utf8') if name=='index' else '')
+css+=Path('coffee.css').read_text(encoding='utf8')
 css=re.sub(r'url\(([^)]+)\)',lambda m:'url('+embed(m[1])+')',css)
 data=data.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
 data=data.replace('<link rel="stylesheet" href="type.css">','').replace('<link rel="stylesheet" href="story.css">','').replace('<link rel="stylesheet" href="banner.css">','')
+data=data.replace('<link rel="stylesheet" href="coffee.css">','')
 data=re.sub(r'src="(images/[^"]+)"',lambda m:'src="'+embed(m[1])+'"',data)
 photos={p.stem:embed(p) for p in sorted(Path('images').glob('photo-*.webp'))}
 data=data.replace('<script src="content.js">','<script>window.embedded='+repr(photos)+'</script>\n<script src="content.js">')

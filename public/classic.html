@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="coffee.css">
 <script>
 // 첫 장을 찍기 전까지 활자를 잠깐 가린다. 스크립트가 늦거나 멈춰도 3초 뒤에는 보인다.
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('press');setTimeout(()=>document.documentElement.classList.remove('press'),3000)}
@@ -113,6 +114,29 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   </div>
  </div>
 </section>
+<aside class="sb-appeal" id="coffee" aria-label="사이드브루 독자 후원 광고">
+  <div class="sb-frame">
+    <div class="sb-notice">
+      <div class="sb-rail"><b>謹 告</b> 독자 여러분께 <span class="sb-line"></span><span class="sb-logo" lang="en">Sidebrew</span><small>광고</small></div>
+      <h2>쓸데없는 발명에<br><span>커피 한 잔<svg viewBox="0 0 280 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11Q104 -2 273 5L277 8Q100 5 3 16L11 12Z M54 16Q171 5 244 12Q139 10 54 17"/></svg></span> 보태주세요!</h2>
+      <div class="sb-carrier">
+        <span class="sb-voice">또 나왔습니다…</span>
+        <span class="sb-pigeon" role="img" aria-label="이번 달 서버비 청구서를 물고 달려온 비둘기"></span>
+      </div>
+      <p class="sb-copy">본 공장은 수익성 검토 없이 신제품을 생산하고 있습니다.<br>모든 제품은 무료이나, <strong>서버비는 유료입니다.</strong></p>
+      <div class="sb-sign">사이드브루 슬롭 공장 임직원 일동 <span class="sb-count">(총 1명)</span><span class="sb-seal" aria-hidden="true">공장<br>직인</span></div>
+    </div>
+    <a class="sb-ticket" href="https://buymeacoffee.com/sidebrew" target="_blank" rel="noopener noreferrer" aria-label="커피 한 잔 보내기 · Buy Me a Coffee 새 창 열기">
+      <div class="sb-stub">
+        <div class="sb-tag"><span>✦</span>독자 후원권<span>✦</span></div>
+        <div class="sb-cup" aria-hidden="true"></div>
+        <span class="sb-code" lang="en">Nº 000001</span>
+        <div class="sb-action">커피 한 잔 보내기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18 18 2M3 2h15v15" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></div>
+        <div class="sb-fine" lang="en">BUY ME A COFFEE</div>
+      </div>
+    </a>
+  </div>
+</aside>
 </main>
 <article id="article" aria-labelledby="article-title" hidden></article>
 <footer>

@@ -1,0 +1,69 @@
+/* 4면 하단 독자 후원 광고. 첫 화면에서는 배너 모음 아래에 싣는다. */
+@font-face{font-family:BlackHan;src:url(fonts/blackhansans.woff2);font-display:swap}
+.sb-appeal{--poster:BlackHan,sans-serif;container:coffee / inline-size;display:block;width:100%;margin-top:clamp(28px,4cqw,64px);border:0;background:var(--sheet);isolation:isolate;color:var(--key);font:650 16px/1.45 var(--text);letter-spacing:normal;text-align:left}
+.sb-frame{display:grid;grid-template-columns:75fr 25fr;position:relative;border:max(.32cqw,3px) solid;padding:.45cqw}
+.sb-frame:before{content:"";position:absolute;inset:.4cqw;border:max(.105cqw,1px) solid;pointer-events:none;z-index:1}
+.sb-notice{position:relative;padding:1.6cqw 2.15cqw 1.5cqw 2.45cqw}
+.sb-rail{display:flex;align-items:center;gap:.95cqw;font:900 1.48cqw/1.1 var(--text);letter-spacing:.17em;white-space:nowrap}
+.sb-rail b{background:var(--key);color:var(--sheet);padding:.3em .58em .32em .67em;letter-spacing:.1em;font:900 1.45cqw/1 var(--text)}
+.sb-rail .sb-line{flex:1;border-top:.19cqw solid;border-bottom:1px solid;height:.52cqw}
+.sb-rail .sb-logo{font:italic 900 2.05cqw/1 Bodoni,serif;letter-spacing:-.07em;transform:skew(-5deg);font-variation-settings:'opsz' 22}
+.sb-rail small{letter-spacing:.12em;border:1px solid;padding:.2em .33em .23em .46em;font:800 1.02cqw/1 var(--text)}
+.sb-appeal .sb-notice h2{margin:2.1cqw 0 1.55cqw;font:400 5.03cqw/1.04 var(--poster);letter-spacing:-.063em;color:var(--key);white-space:nowrap;position:relative;z-index:1;mix-blend-mode:multiply}
+.sb-appeal h2 span{position:relative;color:var(--red);font-style:normal}
+.sb-appeal h2 svg{width:103%;position:absolute;top:88%;left:-2%;height:.92cqw;fill:currentColor;transform:rotate(-1.6deg)}
+.sb-carrier{position:absolute;right:1.6cqw;width:28.6cqw;top:6.1cqw;bottom:2cqw;mix-blend-mode:multiply}
+.sb-voice{position:absolute;right:5.15cqw;top:.35cqw;display:grid;place-items:center;transform:rotate(5deg);border:max(1px,.15cqw) solid;border-radius:50%;height:4.6cqw;width:14.2cqw;font:850 1.33cqw/1 var(--text);letter-spacing:-.06em}
+.sb-voice:before,.sb-voice:after{content:"";position:absolute;top:94%;left:33%;width:1.65cqw;height:1.22cqw;background:var(--key);clip-path:polygon(0 0,100% 0,5% 100%)}
+.sb-voice:after{background:#fff;transform:translate(.05cqw,-.26cqw) scale(.77)}
+.sb-pigeon,.sb-cup{background-image:url(images/coffee.webp);background-repeat:no-repeat;display:block;filter:brightness(1.103) contrast(1.22) saturate(1.13)}
+.sb-pigeon{position:absolute;mix-blend-mode:multiply;width:100%;aspect-ratio:812/399;background-size:267.488% auto;background-position:92.647% 68.3%;bottom:.4cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 82%,4% 74%,5.8% 49%,0 49%)}
+.sb-appeal .sb-copy{font:600 clamp(12px,1.38cqw,2cqw)/1.68 var(--text);letter-spacing:-.04em;margin:0}
+.sb-copy strong{font-weight:900}
+.sb-sign{display:flex;align-items:center;font:850 clamp(12px,1.4cqw,2cqw)/1.35 var(--text);margin-top:1.3cqw;letter-spacing:-.045em}
+.sb-sign .sb-count{margin-left:.4em;font-weight:700;font-size:.9em}
+.sb-sign .sb-seal{display:block;border:.21cqw solid;box-shadow:inset 0 0 0 .1cqw var(--sheet),inset 0 0 0 .17cqw currentColor;color:var(--red);text-align:center;font:400 1.38cqw/.98 var(--poster);padding:.33cqw .26cqw .16cqw;letter-spacing:-.05em;transform:rotate(-10deg);margin-left:.62cqw;opacity:.88;mix-blend-mode:multiply}
+
+/* 절취선 안쪽 전체가 하나의 링크다. */
+.sb-ticket{display:grid;position:relative;padding:1.23cqw 1.3cqw;text-decoration:none;cursor:pointer;color:var(--red);background:rgba(221,58,20,.048);border-left:.14cqw dashed var(--key)}
+.sb-ticket:focus-visible{outline:.3cqw solid var(--red);outline-offset:-.66cqw}
+.sb-stub{border:.28cqw double;outline:.095cqw solid;outline-offset:.21cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.34cqw 1.14cqw .98cqw}
+.sb-tag{font:900 2.25cqw/1.18 var(--text);display:flex;justify-content:space-between;align-items:center;width:100%;letter-spacing:.12em;white-space:nowrap}
+.sb-tag span{font:400 1.62cqw/1 Georgia;color:var(--red)}
+.sb-cup{width:12.6cqw;aspect-ratio:363/374;background-size:598.35% auto;background-position:9.4% 58.6%;mix-blend-mode:multiply;clip-path:polygon(0 0,85% 0,85% 45%,100% 47%,100% 70%,94% 90%,95% 100%,0% 100%)}
+.sb-code{color:var(--key);font:700 1.02cqw/1.05 'Courier New',monospace;letter-spacing:.15em}
+.sb-action{display:flex;gap:.78cqw;justify-content:center;align-items:center;width:100%;background:var(--red);color:#fff8ea;font:400 1.75cqw/1 var(--poster);padding:1.15cqw 0 .89cqw;letter-spacing:-.028em;transition:background .16s}
+.sb-action svg{width:1.32cqw;margin-top:-.28cqw}
+.sb-fine{font:bold .94cqw/1 Georgia,serif;letter-spacing:.22em;color:var(--key)}
+.sb-ticket:hover .sb-action{background:var(--key)}
+@media(prefers-reduced-motion:no-preference){.sb-cup{transition:transform .22s}
+.sb-ticket:hover .sb-cup{transform:rotate(-7deg) translateY(-3%)}}
+@container coffee (width < 790px){
+.sb-frame{grid-template-columns:1fr;padding:1.2cqw}
+.sb-frame:before{inset:1cqw}
+.sb-notice{padding:4cqw}
+.sb-rail{gap:2cqw;font-size:3.65cqw;letter-spacing:.07em}
+.sb-rail b{font-size:3.68cqw}
+.sb-rail .sb-logo{font-size:5.1cqw}
+.sb-rail small{font-size:2.7cqw}
+.sb-rail .sb-line{height:1.2cqw;border-top-width:.48cqw}
+.sb-appeal .sb-notice h2{font-size:9.64cqw;line-height:1.07;margin:5.6cqw 0 0;letter-spacing:-.06em}
+.sb-appeal h2 svg{height:2cqw}
+.sb-carrier{height:28.3cqw;position:relative;width:100%;inset:auto;margin:1.4cqw 0 2.5cqw}
+.sb-pigeon{width:60%;bottom:0;right:1%}
+.sb-voice{font-size:3.46cqw;left:0%;top:5cqw;width:33.7cqw;height:12.5cqw;border-width:.4cqw;transform:rotate(-6deg)}
+.sb-voice:before,.sb-voice:after{left:79%;top:82%;height:5cqw;width:4.5cqw;clip-path:polygon(0 23%,87% 0,100% 100%)}
+.sb-voice:after{transform:translate(-.15cqw,-.6cqw) scale(.8)}
+.sb-appeal .sb-copy{font-size:3.55cqw;line-height:1.65;letter-spacing:-.048em}
+.sb-sign{font-size:3.48cqw;margin-top:2.9cqw}
+.sb-sign .sb-seal{font-size:3.1cqw;padding:.9cqw .77cqw .52cqw;margin-left:1.6cqw;border-width:.55cqw;box-shadow:inset 0 0 0 .26cqw var(--sheet),inset 0 0 0 .42cqw currentColor}
+.sb-ticket{border:0;border-top:1.5px dashed var(--key);padding:3.8cqw}
+.sb-stub{display:grid;grid-template-columns:30% 1fr;grid-template-rows:auto auto auto;gap:1.9cqw 3cqw;padding:3cqw;border-width:.6cqw;outline:1px solid;outline-offset:.56cqw}
+.sb-tag{font-size:4.85cqw;grid-column:2;grid-row:1;justify-content:center;gap:3cqw}
+.sb-tag span{font-size:3.4cqw}
+.sb-code{font-size:2.5cqw;grid-row:3;grid-column:1;letter-spacing:.04em;text-align:center}
+.sb-cup{width:91%;margin:auto;grid-column:1;grid-row:1/3}
+.sb-action{font-size:4.56cqw;grid-column:2;grid-row:2;gap:2cqw;padding:3.47cqw 0 2.96cqw}
+.sb-action svg{width:3.7cqw;margin-top:-.5cqw}
+.sb-fine{text-align:center;font-size:2.5cqw}
+}
